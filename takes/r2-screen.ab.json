@@ -1,0 +1,25 @@
+{
+ "added": [
+  {
+   "what": "choir",
+   "where": "0:00-0:13",
+   "noticeable": 5
+  },
+  {
+   "what": "sleigh bells and glockenspiel",
+   "where": "0:38-1:04",
+   "noticeable": 4
+  },
+  {
+   "what": "sleigh bells and glockenspiel",
+   "where": "1:29-1:55",
+   "noticeable": 4
+  },
+  {
+   "what": "sleigh bells and glockenspiel",
+   "where": "2:20-2:47",
+   "noticeable": 4
+  }
+ ],
+ "summary": "Track B introduces a festive atmosphere by adding a prominent choir section at the very beginning, as well as sleigh bells and glockenspiel throughout all the choruses."
+}

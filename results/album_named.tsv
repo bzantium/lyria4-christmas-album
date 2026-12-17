@@ -1,0 +1,10 @@
+# Hand label, read from the request text in takes/log.jsonl: the part of the parent each unmapped,
+# placed album request asked to keep, in seconds. Only requests that place their change by seconds
+# are listed: the others name sections, and no file gives section times (the Gemini transcripts'
+# timestamps run past the end of the audio, e.g. r2-snow "Chorus 212-249" in a 178 s take).
+# keep_from/keep_to in seconds; an empty keep_to means the end of the song. Used by
+# analysis/summary.py (outside_named).
+child	keep_from	keep_to	phrase
+r3-clock	0	192	Keep everything before 3:12 completely unchanged (the parent is 179 s long, so 3:12 is past its end)
+r4-pizza	134		keep everything after 2:14 completely unchanged
+r5-pizza	67		Keep everything after 1:07 completely unchanged

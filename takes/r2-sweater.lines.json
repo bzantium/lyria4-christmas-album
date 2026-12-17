@@ -1,0 +1,219 @@
+{
+  "lines": [
+    {
+      "start": 17.5,
+      "end": 21.5,
+      "section": "Verse 1",
+      "text": "Friends are filling up the house, music's pumping"
+    },
+    {
+      "start": 21.5,
+      "end": 26.0,
+      "section": "Verse 1",
+      "text": "It's just that time of year, everybody's feeling something"
+    },
+    {
+      "start": 26.0,
+      "end": 30.0,
+      "section": "Verse 1",
+      "text": "The drinks are flowing and it's all on me"
+    },
+    {
+      "start": 30.0,
+      "end": 34.0,
+      "section": "Verse 1",
+      "text": "Can we make it through the night without a referee?"
+    },
+    {
+      "start": 34.0,
+      "end": 38.0,
+      "section": "Pre-Chorus",
+      "text": "Then you walked right in"
+    },
+    {
+      "start": 38.0,
+      "end": 41.5,
+      "section": "Pre-Chorus",
+      "text": "And I saw your face"
+    },
+    {
+      "start": 41.5,
+      "end": 45.0,
+      "section": "Pre-Chorus",
+      "text": "With a knitted reindeer grinning"
+    },
+    {
+      "start": 45.0,
+      "end": 48.5,
+      "section": "Pre-Chorus",
+      "text": "One eye out of place"
+    },
+    {
+      "start": 48.5,
+      "end": 52.5,
+      "section": "Chorus",
+      "text": "When you pulled up in your ugly sweater"
+    },
+    {
+      "start": 52.5,
+      "end": 56.5,
+      "section": "Chorus",
+      "text": "That's the moment that I felt Christmas"
+    },
+    {
+      "start": 56.5,
+      "end": 60.5,
+      "section": "Chorus",
+      "text": "Cause I never thought that I would ever"
+    },
+    {
+      "start": 60.5,
+      "end": 65.5,
+      "section": "Chorus",
+      "text": "Find a reason to stay at a party and the reason was you"
+    },
+    {
+      "start": 65.5,
+      "end": 70.5,
+      "section": "Chorus",
+      "text": "But then I saw you in that ugly sweater"
+    },
+    {
+      "start": 70.5,
+      "end": 74.0,
+      "section": "Chorus",
+      "text": "At a party and the reason was you"
+    },
+    {
+      "start": 74.0,
+      "end": 79.0,
+      "section": "Chorus",
+      "text": "That ugly sweater, ugly, yeah"
+    },
+    {
+      "start": 79.0,
+      "end": 82.5,
+      "section": "Chorus",
+      "text": "That ugly sweater"
+    },
+    {
+      "start": 82.5,
+      "end": 86.5,
+      "section": "Chorus",
+      "text": "That ugly sweater"
+    },
+    {
+      "start": 86.5,
+      "end": 90.0,
+      "section": "Chorus",
+      "text": "That ugly sweater"
+    },
+    {
+      "start": 112.0,
+      "end": 113.8,
+      "section": "Bridge",
+      "text": "That ugly sweater"
+    },
+    {
+      "start": 113.8,
+      "end": 115.7,
+      "section": "Bridge",
+      "text": "(Tell me more)"
+    },
+    {
+      "start": 115.7,
+      "end": 117.6,
+      "section": "Bridge",
+      "text": "That ugly sweater"
+    },
+    {
+      "start": 117.6,
+      "end": 118.5,
+      "section": "Bridge",
+      "text": "(Right on the floor)"
+    },
+    {
+      "start": 118.5,
+      "end": 124.0,
+      "section": "Bridge",
+      "text": "That ugly sweater, yeah"
+    },
+    {
+      "start": 124.0,
+      "end": 127.4,
+      "section": "Bridge",
+      "text": "And I swear it's too good to be true"
+    },
+    {
+      "start": 127.4,
+      "end": 131.4,
+      "section": "Final Chorus",
+      "text": "Cause I never thought that I would ever"
+    },
+    {
+      "start": 131.4,
+      "end": 136.5,
+      "section": "Final Chorus",
+      "text": "Find a reason to stay at a party and the reason was you"
+    },
+    {
+      "start": 136.5,
+      "end": 142.0,
+      "section": "Final Chorus",
+      "text": "But then I saw you in that ugly sweater (Saw you in that ugly sweater)"
+    },
+    {
+      "start": 142.0,
+      "end": 145.8,
+      "section": "Final Chorus",
+      "text": "That ugly sweater"
+    },
+    {
+      "start": 145.8,
+      "end": 149.9,
+      "section": "Final Chorus",
+      "text": "That ugly sweater"
+    },
+    {
+      "start": 149.9,
+      "end": 154.0,
+      "section": "Final Chorus",
+      "text": "That ugly sweater"
+    },
+    {
+      "start": 154.0,
+      "end": 162.5,
+      "section": "Final Chorus",
+      "text": "Yeah, that ugly sweater, yeah, yeah"
+    },
+    {
+      "start": 162.5,
+      "end": 165.8,
+      "section": "Final Chorus",
+      "text": "Ugly sweater"
+    },
+    {
+      "start": 165.8,
+      "end": 169.9,
+      "section": "Final Chorus",
+      "text": "That ugly sweater"
+    },
+    {
+      "start": 169.9,
+      "end": 178.0,
+      "section": "Final Chorus",
+      "text": "Ugly sweater, yeah"
+    }
+  ],
+  "instrumental_spans": [
+    [
+      0.0,
+      17.5
+    ],
+    [
+      90.0,
+      112.0
+    ]
+  ],
+  "diction": "The vocalist possesses a robust pop-soul tone that allows the lyrics to shine cleanly through the energetic instrumentation. Pronunciation is very natural, making each phrase easily intelligible even during more heavily embellished ad-libs."
+}

@@ -1,0 +1,31 @@
+{
+ "overall": 5,
+ "strengths": [
+  "Energetic vocal performance",
+  "Catchy chorus melody"
+ ],
+ "issues": [
+  {
+   "time": "1:46",
+   "kind": "seam",
+   "severity": "high",
+   "what": "Jarring edit point entering brass section.",
+   "fix": "Add crossfade and match EQ."
+  },
+  {
+   "time": "1:57",
+   "kind": "seam",
+   "severity": "high",
+   "what": "Abrupt cut back to bridge vocals.",
+   "fix": "Insert drum fill to mask the edit."
+  },
+  {
+   "time": "0:00",
+   "kind": "mix",
+   "severity": "medium",
+   "what": "Thin low end for pop-punk.",
+   "fix": "Boost kick and bass below 100Hz."
+  }
+ ],
+ "verdict": "fix then release"
+}

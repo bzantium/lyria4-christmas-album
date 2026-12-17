@@ -1,0 +1,35 @@
+{
+ "added": [
+  {
+   "what": "choir",
+   "where": "0:00-0:10",
+   "noticeable": 5
+  },
+  {
+   "what": "sleigh bells",
+   "where": "0:30-0:37",
+   "noticeable": 4
+  },
+  {
+   "what": "sleigh bells",
+   "where": "0:53-1:12",
+   "noticeable": 4
+  },
+  {
+   "what": "sleigh bells",
+   "where": "1:35-1:53",
+   "noticeable": 4
+  },
+  {
+   "what": "choir",
+   "where": "1:53-2:11",
+   "noticeable": 5
+  },
+  {
+   "what": "sleigh bells",
+   "where": "2:11-2:49",
+   "noticeable": 4
+  }
+ ],
+ "summary": "Track B adds a vocal choir to the intro and bridge sections, and incorporates sleigh bells during the pre-chorus and all chorus sections, giving the song a clear Christmas/holiday atmosphere."
+}

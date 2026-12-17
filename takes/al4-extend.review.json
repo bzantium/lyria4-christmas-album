@@ -1,0 +1,38 @@
+{
+ "overall": 5,
+ "strengths": [
+  "Authentic big-band swing groove",
+  "Vocal delivery fits the comedic tone well"
+ ],
+ "issues": [
+  {
+   "time": "0:52",
+   "kind": "lyric",
+   "severity": "medium",
+   "what": "Sings 'pizza and pizza', which is redundant.",
+   "fix": "Mute the second 'pizza' or replace with a horn hit."
+  },
+  {
+   "time": "1:46",
+   "kind": "mix",
+   "severity": "medium",
+   "what": "Vocal buried by brass during the rapid food list.",
+   "fix": "Automate vocal +1.5dB; cut 2kHz in horn bus."
+  },
+  {
+   "time": "2:33",
+   "kind": "seam",
+   "severity": "medium",
+   "what": "Noticeable shift in room tone and vocal processing at edit point.",
+   "fix": "Add 50ms crossfade and match reverb decay."
+  },
+  {
+   "time": "2:34",
+   "kind": "lyric",
+   "severity": "high",
+   "what": "Ignores new final verse and key-change; defaults to spoken word.",
+   "fix": "Regenerate from 2:33.9 to force the written lyrics."
+  }
+ ],
+ "verdict": "fix then release"
+}

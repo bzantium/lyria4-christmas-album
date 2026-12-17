@@ -1,0 +1,31 @@
+{
+ "overall": 6,
+ "strengths": [
+  "Catchy indie-pop melody",
+  "Strong thematic concept"
+ ],
+ "issues": [
+  {
+   "time": "0:55",
+   "kind": "mix",
+   "severity": "medium",
+   "what": "Harsh sibilance on chorus vocals.",
+   "fix": "Apply de-esser to vocal bus."
+  },
+  {
+   "time": "1:52",
+   "kind": "seam",
+   "severity": "medium",
+   "what": "Abrupt drop to piano bridge; missing reverb tail.",
+   "fix": "Automate reverb throw on last chorus vocal."
+  },
+  {
+   "time": "2:12",
+   "kind": "seam",
+   "severity": "high",
+   "what": "Glitch and sudden volume jump at edit return.",
+   "fix": "Crossfade audio and automate volume swell."
+  }
+ ],
+ "verdict": "fix then release"
+}

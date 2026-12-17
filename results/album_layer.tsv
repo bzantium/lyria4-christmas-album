@@ -1,0 +1,18 @@
+# Hand label, read from the request text in takes/log.jsonl: does the request lay an instrument over
+# sections it asks to keep? Children not listed are 'no'. Used by analysis/summary.py (album, album_2x2).
+child	layer	phrase
+r2-santa	yes	sleigh-bell shake in the Intro, loud sleigh bells in every Chorus
+r2-clock	yes	sleigh bells and glockenspiel in the Intro and every Chorus
+r2-sweater	yes	sleigh bells and tubular chimes in the Intro and every Chorus
+r2-train	yes	FM bell arpeggio and sleigh bells in every Chorus
+r2-tape	yes	music box and sleigh bells in the Intro and every Chorus
+r2-snow	yes	celesta, choir pads and sleigh bells in the Intro and every Chorus
+r2-lights	yes	glockenspiel counter-melody in every Verse
+r2-screen	yes	choir stabs and glockenspiel in the Intro and every Chorus
+r2-crowns	yes	tubular chimes and sleigh bells in every Chorus (also re-makes the last Chorus and adds an outro)
+r2-pizza-b	yes	sleigh bells and celesta in the Intro and every Chorus
+r4-pizza	yes	sleigh bells and celesta from 0:00 to 2:14
+r5-pizza	yes	sleigh bells from 0:00 to 1:07
+al9-duet	no	adds a voice in two named sections (a voice, not an instrument layer; borderline)
+al5-stem	no	swaps one instrument in one section
+x-layer-xm5	yes	sleigh bells on the off-beats in every Chorus (E6 control)

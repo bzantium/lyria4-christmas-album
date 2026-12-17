@@ -1,0 +1,5 @@
+layer	parent_is_edit	placed	mapped	case_a	children_not_a
+yes	no	1	1	1	none
+yes	yes	11	1	1	r2-clock (b) r2-lights (b) r2-pizza-b (b) r2-santa (b) r2-screen (b) r2-snow (b) r2-sweater (b) r2-tape (b) r4-pizza (b) r5-pizza (b)
+no	no	17	17	13	al4-extend2 (map, no COPY span) r2-overture (kept, level-shifted) r3-overture-a (kept, level-shifted) r3-overture-b (kept, level-shifted)
+no	yes	4	3	3	r3-clock (b)

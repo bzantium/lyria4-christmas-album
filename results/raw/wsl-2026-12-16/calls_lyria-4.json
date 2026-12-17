@@ -1,0 +1,41 @@
+{
+ "model": "lyria-4",
+ "calls": 49,
+ "counts": {
+  "ok": 49
+ },
+ "seconds_min_med_max": [
+  25.7,
+  34.6,
+  43.1
+ ],
+ "edit_seconds_min_med_max": [
+  25.7,
+  34.5,
+  42.4
+ ],
+ "fresh_seconds_min_med_max": [
+  26.0,
+  34.9,
+  43.1
+ ],
+ "n_edits": 38,
+ "n_fresh": 11,
+ "errors": [],
+ "_run": {
+  "workload": "calls",
+  "model": "lyria-4"
+ },
+ "_meta": {
+  "git_sha": "f066953-dirty",
+  "time": "2026-12-17T09:34:05+0900",
+  "platform": "Linux-x86_64",
+  "python": "3.12.13",
+  "versions": {
+   "numpy": "2.5.5"
+  },
+  "env": {
+   "RUN_TAG": "wsl-2026-12-16"
+  }
+ }
+}

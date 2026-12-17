@@ -1,0 +1,84 @@
+{
+ "gaps": [
+  {
+   "kind": "publish",
+   "severity": "high",
+   "lens": "reproduce, code, publish",
+   "claim": "The tracked tree and its history hold the owner's home path (<home>/...), the tailnet host name and machine name with a live preview URL and port, and a tailnet IP. The secret scan only looks for keys, so it reports clean.",
+   "evidence": "git grep -n -e <tailnet> -e <host>: docs/demo/design.md:26 (tailnet URL, port 8797), :33, docs/demo/reviews/B1/result.json:78-79. git grep -lI <home>: docs/journal.md (97, 100, 145, 151), docs/reviews/D4/review.json:9, docs/reviews/P1/result.json (180, 201, 243, 264, 285, 306). scripts/page.py:3 has `--bind <tailnet-ip>`. History: tailnet name in 0054ad1 only; home path in 145b151, 4626e65, 4c599d7, 094dd64; IP in 1d26c87 and 03ab61c. `bash scripts/check_secrets.sh` reports 'none'; its pattern P has none of these. (tests/test_pipeline.py:42 and bench/harness.py:35 hold only a dummy <home> path, which is fine.)",
+   "action": "Before the repo goes public, drop docs/reviews, docs/demo/reviews and the journal's path lines from the public tree, or rewrite them to repo-relative paths or placeholders (<home>, <host>). Replace the design.md URL with http://localhost:8797/demo/ and use a generic grep pattern such as 'ts.net'. Drop the --bind IP from page.py's docstring. Once the user approves, rewrite the listed commits (e.g. git filter-repo --replace-text) or squash on publish. Add the home path, host name and tailnet patterns to check_secrets.sh.",
+   "verified": true,
+   "verdict": "Confirmed. git grep finds the tailnet host and machine name with port 8797 in docs/demo/design.md:26 and :33 and in docs/demo/reviews/B1/result.json:78-79. The home path is in docs/journal.md, docs/reviews/D4/review.json and docs/reviews/P1/result.json. The IP <tailnet-ip> is in scripts/page.py:2 and docs/demo/reviews/B1/result.json:117. It is also the default --bind value in scripts/serve.py:3 and :41, which the gap did not list. The commits named in the gap (0054ad1, 145b151, 4626e65, 4c599d7, 094dd64, 1d26c87, 03ab61c) each contain these strings. scripts/check_secrets.sh reports 'none' for both history and the working tree, so its pattern misses them."
+  },
+  {
+   "kind": "reproduce",
+   "severity": "high",
+   "lens": "reproduce, provenance",
+   "claim": "The README's 'make new takes' commands fail as written. scripts/gen.py imports google-genai (`from google import genai`), but pyproject.toml does not list it, so after `uv sync` it crashes on import before reading the key. The README also calls plain `python` instead of `uv run python`, and the gen.py docstring still says 'EAP id the early-access model'.",
+   "evidence": "scripts/gen.py:9 `from google import genai`; pyproject.toml dependencies are only numpy, matplotlib, plotkit. Fresh clone, uv sync, `uv run python scripts/gen.py x y` -> ModuleNotFoundError: No module named 'google'; same for `.venv/bin/python scripts/gen.py --help`. README references section names google-genai 3.9.0. gen.py:1 docstring.",
+   "action": "Add google-genai==3.9.0 as a dependency or an optional 'gen' group. Change the README block to `uv run python scripts/gen.py ...` (or `uv run --with google-genai==3.9.0 ...`). Update the docstring to say lyria-4 by default.",
+   "verified": true,
+   "verdict": "Confirmed. pyproject.toml lists only numpy, matplotlib and plotkit, and uv.lock has no genai entry. scripts/gen.py:9 does `from google import genai`, so after a fresh `uv sync` (which installs exactly what the lock lists) the import fails before the key is read. The local .venv imports google.genai only because it was installed by hand outside the lock. README lines 59-60 call plain `python scripts/gen.py`, while the setup block above them uses `uv sync` and `uv run python`. README line 80 names google-genai 3.9.0, but nothing installs it. The gen.py docstring still says 'EAP id the early-access model', and the --model default is also 'the early-access model' unless LYRIA_MODEL is set. This is a README command that fails as written, which the rubric rates high."
+  },
+  {
+   "kind": "provenance",
+   "severity": "high",
+   "lens": "reproduce, provenance, code",
+   "claim": "Two headline numbers in the README's first sentence and in the post, 'about 33 minutes' and 'under five dollars of Lyria calls', trace to no row in docs/results.md, although that file says the post and README quote only from it. The length is a hand sum over final/album/master.json (written by scripts/master.py with no _meta or run tag); the cost is 49 lyria-4 calls x USD 0.10, with the price only in docs/brief.md/README Reproduce and the total only in docs/journal.md.",
+   "evidence": "README.md:3-4, post paragraph 1 and closing section. grep for '33 min', 'five dollars', 'usd|dollar|minute' in docs/results.md finds nothing. Sum of master.json seconds = 1991.1 s (33.18 min); ffprobe on final/album/01..12 mp3 agrees. E4 calls table shows lyria-4 49 calls but no cost. docs/journal.md:63 'USD 4.90 of the USD 5.00 cap'.",
+   "action": "Add to summary.py an album row (track count, total minutes from master.json) and a cost column on the E4 calls table (calls x USD 0.10, price and date cited), so both figures come from an AUTO table in docs/results.md. README and post then quote that row.",
+   "verified": true,
+   "verdict": "Confirmed. docs/results.md:3 says the post and README quote only from that file, yet it has no row for the album length or the cost. The only matches for minute, dollar, USD, 0.10 and 4.90 are in docs/brief.md, docs/plan.md:16, docs/journal.md and docs/reviews, never in results.md. The E4 AUTO:calls table (results/calls.tsv) shows lyria-4 with 49 calls but no cost column. results/album.tsv holds the edit metrics, not track lengths. Both 'about 33 minutes' and 'under five dollars' appear at README.md:3-4 and in the post at lines 13 and 254. Under the rubric, a headline number with no matching row in results.md is high. The fix is cheap: add AUTO rows from master.json and calls times price."
+  },
+  {
+   "kind": "publish",
+   "severity": "medium",
+   "lens": "reproduce, provenance, code, publish",
+   "claim": "About 41-43 tracked files are over publish.md's ~5 MB cap and .git is 1.4-1.5 GB, so the README's git clone downloads all of it. The bulk is 16 24-bit WAV masters (632 MB, eleven of 50-63 MB, over GitHub's 50 MB warning), every one also committed as an MP3, plus Omni Flash loop MP4s and 11-12 MB hub PNGs. Two WAVs are not on the album: a byte-identical duplicate intro and the stale full-length instrumental the outro was cut from. Nothing points to a release asset.",
+   "evidence": "git ls-files | xargs du: final 669 MB, takes 542 MB, video 158 MB, art 109 MB, demo 61 MB. final/album/10-pizza-christmas.wav 63,383,142 bytes, 09-paper-crowns.wav 55.1 MB, art/hub-open.png 12.6 MB, video/loop-03.mp4 11.9 MB. 01-holiday-bells.wav and 01-intro-holiday-bells.wav same md5 (3575ab00...). 12-three-am-tape-instrumental.wav (50.7 MB, 176 s) not in master.json. WAVs added in 5f12504 and c9c2a7e; loops and hub art in 195177b. docs/journal.md:145 notes GitHub warned at push. research-repo/references/publish.md:16 'No large files (over ~5 MB) in history'.",
+   "action": "Keep only the MP3s in git. Move final/album/*.wav, video/loop*.mp4 and large art/*.png to a GitHub release asset (or LFS) and link it from README and docs/results.md. Delete the duplicate and stale WAVs; have scripts/master.py write WAVs to a gitignored path and add the patterns to .gitignore. Once the user approves, rewrite history so the public clone shrinks.",
+   "verified": true,
+   "verdict": "Confirmed. .git is 1.5 GB and 43 tracked files are over 5 MB. The largest is final/album/10-pizza-christmas.wav at 63,383,142 bytes, and four more WAVs are 51-55 MB. 01-holiday-bells.wav and 01-intro-holiday-bells.wav have the same md5 (3575ab00...). 12-three-am-tape-instrumental.wav is tracked but master.json never mentions it. Every WAV also has a committed MP3. README.md and docs/results.md say nothing about a release asset."
+  },
+  {
+   "kind": "code",
+   "severity": "medium",
+   "lens": "code",
+   "claim": "The tests never touch this repo's measurement code. test_pipeline runs the template placeholder bench/example.py (a numpy matmul, 'replace with the real one') through summary.example, neither used by run_all.sh or docs/results.md. rel/sym/fit in bench/takes.py, placement() and the case (a)/(b)/(c) rule in bench/locality.py, and the album_2x2 counts have no test.",
+   "evidence": "tests/test_pipeline.py:14 runs example.py. bench/example.py:1 'Example workload: replace with the real one'. analysis/summary.py:35 `def example`. docs/results.md has no AUTO:example block. pytest gives 3 passed in 1.56s with no takes/ audio read.",
+   "action": "Replace the example test with one running bench/takes.py on two short synthetic tones (identical -> rel near 0, unrelated -> sym near 1.41). Add a test for the case rule on a hand-made map (an 'about 3:40 in total' target length must not count as placed). Delete bench/example.py and summary.example.",
+   "verified": true,
+   "verdict": "Confirmed. tests/test_pipeline.py has only three tests: the template bench/example.py (marked 'replace with the real one'), summary.example, harness.meta, and md_table. No test touches takes.py, locality.py or album_2x2. docs/results.md has no AUTO:example block, run_all.sh only calls summary.py, so example.py and summary.example are leftover template code."
+  },
+  {
+   "kind": "code",
+   "severity": "medium",
+   "lens": "provenance, code",
+   "claim": "Leftover masters, pages and scripts from an earlier tracklist are still tracked, and the README links an empty known-issues page, so a reader can't tell which album files are current. site/album.html is a Korean master-check page listing track 12 as the 2:56 instrumental; final/naeil-diet* is the Korean test song; several scripts are superseded pairs; master.py's docstring gives the wrong true-peak target.",
+   "evidence": "master.json names 01-intro-holiday-bells.wav and 12-outro-three-am-tape.wav, but final/album/01-holiday-bells.{wav,mp3} and 12-three-am-tape-instrumental.{wav,mp3} are tracked and not written by master.py. site/album.html:1 `<h1>앨범 마스터 (12곡)</h1>`, '12. Three AM Tape (Instrumental) 2:56' -> ../final/album/12-three-am-tape-instrumental.mp3. demo/tracks.json:5 uses audio/01-holiday-bells.mp3. scripts/art.py/art2.py and unzoom.py/unzoom2.py. docs/known_issues.md is the 3-line template. master.py docstring says -1 dBTP; limiter and master.json give -1.5.",
+   "action": "Delete the stale finals, site/album.html and final/naeil-diet* (or move to archive/); check the demo's 01-holiday-bells.mp3 comes from the mastered intro. Keep one of each script pair or note which made the shipped assets. Fill docs/known_issues.md (missed key change from E8, map-loss behaviour) or drop the link. Fix the docstring to -1.5 dBTP.",
+   "verified": true,
+   "verdict": "Confirmed. master.json lists 01-intro-holiday-bells.wav and 12-outro-three-am-tape.wav, but final/album also tracks 01-holiday-bells.{wav,mp3} and 12-three-am-tape-instrumental.{wav,mp3}. site/album.html is the Korean '앨범 마스터 (12곡)' page and links the stale 12 instrumental at 2:56. final/naeil-diet* and site/naeil-diet-short.mp3 are tracked. art.py/art2.py and unzoom.py/unzoom2.py are both present, and no doc says which ones made the shipped assets. README line 67 links docs/known_issues.md, which is still the 3-line template. The master.py docstring says -1 dBTP, but alimiter limit=0.84 is about -1.5 dB, and master.json out_tp is -1.5."
+  },
+  {
+   "kind": "provenance",
+   "severity": "low",
+   "lens": "reproduce, provenance, code",
+   "claim": "The E8 key-change result rests on results/keycheck.tsv, which is outside the Reproduce run: no raw JSON, _meta, run tag, env.tsv row or source column; run_all.sh never calls analysis/keycheck.py; README doesn't mention it; librosa is not in pyproject, so `uv run python analysis/keycheck.py` fails in a fresh clone. The rerun with `uv run --no-project --with librosa` does reproduce best shift 0 for all three takes.",
+   "evidence": "analysis/keycheck.py:6 (docstring command), :10 import librosa. scripts/run_all.sh runs only locality, repeats, calls; `grep keycheck scripts/run_all.sh README.md` finds nothing. results/keycheck.tsv 30 rows, all best_shift 0, not in results/env.tsv (77 rows, wsl-2026-12-16). docs/results.md E8 is prose only.",
+   "action": "Have keycheck.py write through the harness (raw JSON with _meta under results/raw/$RUN_TAG) and call it from run_all.sh, with librosa pinned as an optional group. Alternatively list the `--with librosa` command in README Reproduce and docs/results.md E8, or mark E8 as a draft-round check outside the run tag.",
+   "verified": false
+  },
+  {
+   "kind": "publish",
+   "severity": "low",
+   "lens": "publish",
+   "claim": "Three third-party font files are shipped without their license, and References does not list them.",
+   "evidence": "git ls-files -> demo/fonts/Geist-normal.woff2, Literata-normal.woff2, Literata-italic.woff2; demo/index.html:14-20 loads them. No OFL or font license file. README References (75-80) and License (82-85) name only the models, google-genai and plotkit; License says MIT for code.",
+   "action": "Add the SIL OFL 1.1 text for Geist and Literata (e.g. demo/fonts/OFL.txt) and a References line for each font with its source.",
+   "verified": false
+  }
+ ],
+ "dropped": 0,
+ "unverified": 0
+}

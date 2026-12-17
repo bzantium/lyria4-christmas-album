@@ -1,0 +1,4 @@
+group	parent	child	parent_is_edit	placement	layer	map	copy_rel	changed_rel	whole_rel	first20_rel	case	copy_share	source
+E6-layer	xm5	x-layer-xm5	no	sections	yes	yes	0.1522	0.4171	0.1834	0.1485	a	0.6	wsl-2026-12-16/pair_E6-layer_xm5__x-layer-xm5.json
+E6-lines	al6-bridge	x-lines-al6	yes	lines	no	yes	0.1154	0.2962	0.1221	0.1051	a	0.78	wsl-2026-12-16/pair_E6-lines_al6-bridge__x-lines-al6.json
+E7-noop	xm5	x-noop-xm5	no	unplaced	no	no			0.2337	0.2486	no-op		wsl-2026-12-16/pair_E7-noop_xm5__x-noop-xm5.json

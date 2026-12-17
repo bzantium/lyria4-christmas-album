@@ -1,0 +1,11 @@
+# Round E2 (experiments, round 1): decisions
+
+- E2-1 (experiment, high, body): accepted, enters the plan as E6 for round 2. It passes "would the post change?" (the promise's stated cause is layer or chain depth depending on the result) and is the second level of one surprise. Two lyria-4 calls (USD 0.20) fit the USD 0.40 left under the Gate A cap of USD 5.00, so no approval is needed; the reviewer's 4-call version is cut to 2 to leave room for E7 and a retry.
+- E2-2 (text, high, body): fixed in the repo now: results/album_layer.tsv (hand label with the qualifying phrase), parent_is_edit and layer columns in results/album.tsv, AUTO:album_2x2 in docs/results.md with case (a) as success over every placed request, al4-extend2 named in E5. The brief's promise counts are requoted from that table (layer 2 of 12 case a; other placed requests 16 of 21). The post quotes the table at the draft.
+- E2-3 (scope, high, body): accepted. Brief structure rebuilt on the album spine, plan serves for E2 and E3 moved to the repo, P1-4 and P1-8 dropped (their sections leave the post).
+- E2-4 (experiment, medium, repo): accepted as E7, one lyria-4 no-op on xm5 (USD 0.10) in round 2 next to E6, so the album gets its own no-op level; one call instead of two keeps USD 0.10 of slack under the cap.
+- E2-5 (text, medium, repo): fixed: E5 now uses the E1/E3 copy_rel rule; the three overture edits are reported as "kept, level-shifted", not (a).
+- E2-6 (scope, low, repo): fixed: parked entry in docs/notes.md, scripts/batch_idol.sh moved to archive/, E4 note says the early-access call count includes the genre exploration takes.
+- E2-7 (code, low, repo): fixed by the second option: summary.py and results.md E3 state that the whole-song no-op level (fixed before analysis) is used on purpose; unmapped-and-untouched is labelled "b, 0-20 s untouched" (x-e6-1). Checked by hand: x-e6-1 first20_rel 0.1971 under 0.1973.
+- E2-8 (text, low, repo): fixed: brief P1 marked as an earlier snapshot; Limits quotes results.md E4 only. plan.md's early-access note corrected.
+- E2-9 (scope, low, repo): fixed: docs/demo/tooling.md lists the Gemini-as-judge scripts as demo tooling; none of their scores enter results.md or the post.

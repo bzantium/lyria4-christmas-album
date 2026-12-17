@@ -1,0 +1,79 @@
+{
+  "lines": [
+    {
+      "start": 10.37,
+      "end": 17.67,
+      "section": "Verse 1",
+      "text": "Snow in Los Angeles or Sydney or Casablanca"
+    },
+    {
+      "start": 19.38,
+      "end": 28.53,
+      "section": "Verse 1",
+      "text": "Nobody knows what to do, so everything stops and just watches the view"
+    },
+    {
+      "start": 28.71,
+      "end": 37.38,
+      "section": "Verse 2",
+      "text": "Snowflakes in slow motion falling to rest on the palms and the ocean"
+    },
+    {
+      "start": 38.35,
+      "end": 49.62,
+      "section": "Verse 2",
+      "text": "It hasn't snowed here in years, but the freeways go still and the noise of the years just froze here"
+    },
+    {
+      "start": 53.64,
+      "end": 112.56,
+      "section": "Chorus",
+      "text": "Falling snow like a memory that everyone knows, but no one remembers it all, the falling snow"
+    },
+    {
+      "start": 112.78,
+      "end": 120.35,
+      "section": "Verse 3",
+      "text": "Snow in Los Angeles or Sydney or Casablanca"
+    },
+    {
+      "start": 122.18,
+      "end": 133.42,
+      "section": "Verse 3",
+      "text": "Everyone knows what to do, so all that was fierce just froze here, so we could start new"
+    },
+    {
+      "start": 135.26,
+      "end": 153.51,
+      "section": "Chorus",
+      "text": "Falling snow like a memory that everyone knows, but no one remembers it all, the falling snow"
+    },
+    {
+      "start": 153.94,
+      "end": 210.82,
+      "section": "Bridge",
+      "text": "You are the falling snow like a rumor no one remembers it all, the falling snow"
+    },
+    {
+      "start": 211.58,
+      "end": 248.91,
+      "section": "Chorus",
+      "text": "Like a memory that everyone knows, but no one remembers it all, the falling snow, falling snow, like a memory that everyone knows, but no one remembers it all, the falling snow, falling snow"
+    }
+  ],
+  "instrumental_spans": [
+    [
+      0.0,
+      10.37
+    ],
+    [
+      49.62,
+      53.64
+    ],
+    [
+      248.91,
+      259.71
+    ]
+  ],
+  "diction": "The diction is mostly understandable but features some unnatural synthesized artifacts, particularly on held notes."
+}

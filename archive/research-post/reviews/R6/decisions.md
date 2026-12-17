@@ -1,0 +1,17 @@
+# Round R6 decisions (Phase 4, repo-review, fix mode, last repo round)
+
+- R6-1 (readme, medium): fixed (5efddb1). README states the headline under the figure (22 of 35 album edits mapped; the 18 case (a) edits keep COPY at rel 0.10 to 0.16 against the 0.197 no-op, 1.39 to 1.42 for a fresh take, 0.05 for an MP3 re-encode; all 18 placed requests on a fresh take mapped, 11 of 13 unmapped were edits of edits) and Reproduce names the table and values run_all.sh should give.
+- R6-2 (readme, medium): fixed (5efddb1). known_issues now says an unmapped edit's kept part can move as much as the changed part or more (r5-pizza 0.47 vs 0.24, r4-pizza 1.58, 39 s shorter), above the 0.234 lyria-4 no-op, pointing to AUTO:outside_named and AUTO:album_bound; the workaround leads with making big changes on a fresh take.
+- R6-3 (code, medium): fixed (5efddb1). The template's QUESTION entry and the duplicate heading are gone from docs/notes.md; the file itself goes to archive/ in the trim.
+- R6-4 (reproduce, medium): fixed (5efddb1). Every bench/*.sh call script uses `uv run --group gen python`, records each failed call and exits 1 naming them; gen.py now exits 1 when the call fails. Pattern tested on a toy script (two failing calls named, exit 1); no paid calls rerun.
+- R6-5 (provenance, medium): fixed (5efddb1). The code that made bells.wav was recovered from the session record as scripts/bells.py; it writes the committed file byte for byte (md5 checked). gen.py takes `--audio`, album_edits.sh uses it for al0-overture (lyria-4 default), the README shows both lines, so the post's "made in code" is backed.
+- R6-6 (publish, medium): not fixed, owner decision. Whether the early-access model ID may be published is the owner's call under the Trusted Tester terms; if not, a rename across the tree plus the history rewrite already planned for R5-1. Listed for Gate B.
+- R6-7 (code, low): fixed (5efddb1). README gives the MP3 encode (libmp3lame 192k); re-encoding tracks 01, 02, 10 and 12 gives byte-identical files to final/album/*.mp3 and demo/audio/*.mp3. master.py left as is, so a rerun does not add MP3s under the old 01 name.
+- R6-8 (readme, low): fixed (5efddb1). Layout and Development sections (`uv sync && uv run pytest`, 7 passed).
+- R6-9 (code, low): fixed (5efddb1). bench/album_first_takes.sh replays the ten first prompts from takes/log.jsonl (writes xmN-again, USD 1.00), README says the original batch script was not kept and that the later one-off fixes live only in the log.
+- R6-10 (provenance, low): fixed in the post (ea6d525 on post/lyria4-song-edits): the Pizza Christmas bullet now runs in edit order, new ending first, then the sleigh bells.
+- R6-11 (readme, low): fixed (5efddb1). Track 1's chain names r4-overture-b-nodip and al0-overture with scripts/bells.py.
+- R6-12 (code, low): fixed (5efddb1). Template comment out of pyproject.toml; plots.py docstring says the figure is drawn from takes/<take>.md chunk_masks; unused tsv() and csv import removed; figures regenerate byte-identical.
+- R6-13 (publish, low): fixed in the tree (5efddb1): the preview URL in docs/journal.md is `<preview>`. Removing it from 9509565, db295ea and cb65ba8 can join the R5-1 history rewrite if the owner wants.
+- R6-14 (publish, low): fixed (5efddb1). LICENSE year 2026.
+- R6-15 (code, low): fixed (5efddb1). The R5 decision line no longer spells out the scan patterns and no longer states a history count; check_secrets.sh now records working tree 0 hits (history 33, for the rewrite).

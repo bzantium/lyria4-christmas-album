@@ -1,0 +1,39 @@
+{
+ "overall": 7,
+ "strengths": [
+  "The UK garage beat is infectious and translates the R&B ballad into a great dance track.",
+  "The vocal performance is strong, clear, and sits well in the mix.",
+  "The chorus is catchy and memorable."
+ ],
+ "issues": [
+  {
+   "time": "0:30",
+   "kind": "timing",
+   "severity": "low",
+   "what": "The phrase 'open my gift to you' is rushed to fit the meter.",
+   "fix": "Adjust the vocal timing or phrasing to sit more naturally in the pocket."
+  },
+  {
+   "time": "1:04",
+   "kind": "lyric",
+   "severity": "medium",
+   "what": "'cup of Christmas' is a nonsensical and weak lyric.",
+   "fix": "Change the lyric to 'cup of cocoa', 'cup of coffee', or 'cup of tea'."
+  },
+  {
+   "time": "2:10",
+   "kind": "lyric",
+   "severity": "low",
+   "what": "The singer sings 'innuendo', but the lyric sheet says 'in your window'.",
+   "fix": "Update the lyric sheet to 'innuendo' as it makes more sense in context."
+  },
+  {
+   "time": "2:59",
+   "kind": "ending",
+   "severity": "medium",
+   "what": "The track ends abruptly, cutting off the reverb tail.",
+   "fix": "Add a fade-out or let the final chord and reverb ring out naturally."
+  }
+ ],
+ "verdict": "fix then release"
+}

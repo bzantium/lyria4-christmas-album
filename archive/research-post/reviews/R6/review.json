@@ -1,0 +1,148 @@
+{
+ "gaps": [
+  {
+   "kind": "readme",
+   "severity": "medium",
+   "claim": "The README never says what was measured or what came out. The only numbers it gives are album length and cost. A newcomer can't tell from the README that the check is how close the COPY spans stay (rel against the no-op re-render level 0.197), or what the headline is (mapped edits keep COPY at rel about 0.10 to 0.16, and 13 of 35 album edits came back without a map). Reproduce ends with 'the tables in docs/results.md' but gives no number to compare against, although readme.md asks for 'one copyable block from a fresh machine to the headline number'.",
+   "evidence": "README.md 'Results at a glance': a figure plus a tracklist table with no measured value; the only pointer is 'How close the kept (COPY) spans stay ... are in docs/results.md'. Reproduce comment: '# results/raw/$RUN_TAG and the tables in docs/results.md'. Rule: ~/.claude/skills/research-repo/references/readme.md sections 2 to 4. Rerun on CPU: run_all.sh finished in 51 s and every TSV matched the committed one apart from the run tag.",
+   "action": "Add one or two upbeat sentences under the figure with the headline from docs/results.md E1 and E5 (for example: kept spans stay at rel 0.10 to 0.16, under the 0.197 a change-nothing edit gives, and 22 of 35 edits came back with a map). In the Reproduce comment, name the table and row that should come out (for example the E5 album table, copy_rel column).",
+   "lens": "reproduce",
+   "verified": true,
+   "verdict": "Confirmed. README.md has no measured value. The opening says what was done but gives no headline result, 'Results at a glance' has only the figure and the tracklist, and the Reproduce comment points to 'the tables in docs/results.md' without naming a number. The research-repo readme.md rule (sections 2 to 4) asks for the headline result in plain words and for one block that runs from a fresh machine to the headline number. The numbers exist in docs/results.md (E1/E5 copy_rel about 0.10 to 0.16; album_bound shows 13 unmapped edits over the 0.197 level), so the fix only needs the README to state them."
+  },
+  {
+   "kind": "readme",
+   "severity": "medium",
+   "claim": "docs/known_issues.md says that when an edit comes back without a map, 'the kept part then is close, not identical'. docs/results.md measures the opposite for the two pizza takes it could split. In r4-pizza the kept part moved 1.58 and in r5-pizza (the album track) 0.47, both further than the part each request asked to change and well above the lyria-4 no-op level of 0.234.",
+   "evidence": "docs/known_issues.md, bullet 'Some edits come back without a map'. docs/results.md, AUTO:outside_named: r4-pizza keep_rel 1.5758 vs asked_rel 0.4987; r5-pizza keep_rel 0.4668 vs asked_rel 0.2401. The raw files are results/raw/wsl-2026-12-16/pair_E5-album_r3-pizza__r4-pizza.json and pair_E5-album_r3-pizza__r5-pizza.json. ffprobe: r3-pizza 218.9 s, r4-pizza 179.6 s.",
+   "action": "Reword the known issue to match E5/E6. Without a map the 'kept' part can move more than a change-nothing re-render, and more than the changed part: r5-pizza 0.47 and r4-pizza 1.58, the latter because it came back 39 s shorter. Point to the outside_named table.",
+   "lens": "provenance",
+   "verified": true,
+   "verdict": "Confirmed. docs/known_issues.md says the kept part of an unmapped edit 'then is close, not identical'. The docs/results.md AUTO:outside_named table measures the opposite. r5-pizza, the album track, has keep_rel 0.4668 against asked_rel 0.2401. r4-pizza has keep_rel 1.5758 against asked_rel 0.4987. Both are well above the lyria-4 no-op level of 0.2337 in album_bound. r3-clock's kept span (0.3342) is also over that level. The committed raw files are cited per row. The known issue is linked from the README and contradicts the repo's own measurement."
+  },
+  {
+   "kind": "code",
+   "severity": "medium",
+   "claim": "docs/notes.md still holds the template's unfilled entry: a '### QUESTION' heading with four all-caps placeholder lines. The '## Parked threads' heading also appears twice. docs/results.md E4 points readers to this file.",
+   "evidence": "docs/notes.md lines 8-17: '### QUESTION', '- **Seen so far:** WHAT THE RUNS SHOWED, WITH RESULT IDS', '- **Next experiment:** WHAT WOULD ANSWER IT', '- **Why parked:** HOW IT FALLS OUTSIDE THIS POST'S PROMISE', '- **Own post?** COULD IT CARRY A POST OF ITS OWN, AND FOR WHICH READER', then a second '## Parked threads'. Cited from docs/results.md E4: '(docs/notes.md, parked)'.",
+   "action": "Delete the template block (lines 8-15) and the duplicate heading, or move notes.md to archive/ as its own header suggests.",
+   "lens": "reproduce",
+   "verified": true,
+   "verdict": "Confirmed in the current tree. docs/notes.md lines 10-15 still hold the template's unfilled '### QUESTION' entry with four all-caps placeholder lines, and '## Parked threads' appears twice, at lines 6 and 17. docs/results.md:268 sends readers to this file ('docs/notes.md, parked'). Under the rubric a leftover placeholder counts as medium. The fix is to delete lines 8-17 except one heading, or move the file to archive/."
+  },
+  {
+   "kind": "reproduce",
+   "severity": "medium",
+   "claim": "The shell scripts that made the album and the E6/E7 control takes call `.venv/bin/python scripts/gen.py`. After the README's `uv sync`, that venv has no google-genai, because the `gen` group is not synced by default. So rerunning a round as docs/results.md points to it (`bench/round2_e6_e7.sh`) fails on import. The scripts use `set -u` without `-e`, so each call fails and the script still exits 0, with nothing logged.",
+   "evidence": "bench/round2_e6_e7.sh, album_edits.sh, album_round2.sh, followup_edits.sh, repeat_edits.sh: `g(){ .venv/bin/python scripts/gen.py \"$@\"; }`. docs/results.md line 195 cites `bench/round2_e6_e7.sh`. In a fresh copy after `uv sync`: `.venv/bin/python -c \"import google.genai\"` -> ModuleNotFoundError: No module named 'google'.",
+   "action": "In the call scripts, replace `.venv/bin/python` with `uv run --group gen python`. Add `set -e` or check the exit code of each `g` call. List the call scripts (with their cost) in the README next to the gen.py commands.",
+   "lens": "code",
+   "verified": true,
+   "verdict": "Confirmed. bench/round2_e6_e7.sh, album_edits.sh, album_round2.sh, followup_edits.sh and repeat_edits.sh all define `g(){ .venv/bin/python scripts/gen.py \"$@\"; }` and start with `set -u` only, never `set -e`. scripts/gen.py imports `from google import genai` at line 9. pyproject.toml puts google-genai only in the non-default `gen` group and sets no default-groups. I copied pyproject.toml and uv.lock to .cache/, ran a plain `uv sync`, then ran `.venv/bin/python -c 'import google.genai'`, which failed with ModuleNotFoundError: No module named 'google'. The copy has been removed. The local .venv only works because it was synced with the gen group. docs/results.md:195 and docs/journal.md:62 cite `bash bench/round2_e6_e7.sh` as the way the round was made, so following that after the README's `uv sync` makes each call fail on import. The script still exits 0 and writes nothing to the log. Severity stays medium rather than high: these are paid API rounds cited as where the data came from, not commands in the README's Reproduce block, and the README's own gen.py lines correctly use `uv run --group gen`."
+  },
+  {
+   "kind": "provenance",
+   "severity": "medium",
+   "claim": "The album opener's first take (al0-overture) has no documented path. The post says the bell riff was 'made in code', but no code in the repo makes results/probe/upload/bells.wav. The only script that sends audio is results/probe/upload/upload_probe.py, a probe that defaults to the early-access model id and sits under results/. The README offers only gen.py, which cannot send audio.",
+   "evidence": "git grep for bells.wav: only bench/album_edits.sh:25 (`.venv/bin/python results/probe/upload/upload_probe.py al0-overture results/probe/upload/bells.wav ...`), the log and docs. No generator script for bells.wav or riff.wav. upload_probe.py: `MODEL = os.environ.get(\"LYRIA_MODEL\", <the early-access model id>)`. Post: 'a short bell riff made in code, sent as an audio part'.",
+   "action": "Commit the code that made bells.wav, or say in the README that the riff is given as a file. Move the audio-upload call into scripts/ (for example a gen.py `--audio PATH` option that defaults to lyria-4) and add one README line on how track 1's first take was made.",
+   "lens": "code",
+   "verified": true,
+   "verdict": "Confirmed. Nothing in the tree or the git history (git log -S bells.wav, *.py/*.sh grep) generates results/probe/upload/bells.wav or riff.wav. The only script that sends audio is results/probe/upload/upload_probe.py, which defaults to the early-access model id. It is called only from bench/album_edits.sh:25. The al0-overture log row shows model lyria-4, so the run relied on an env override that the README never mentions. The README has just the table note 'from an uploaded bell riff' and no Reproduce line for track 1's first take. The post (line 201) says 'a short bell riff made in code', but no code backs that claim. The wav itself is committed, so the take can be rerun from the file, which is why this stays medium rather than high."
+  },
+  {
+   "kind": "publish",
+   "severity": "medium",
+   "claim": "The repo names the early-access model id throughout: in a committed file name, in docs/results.md tables and prose, and in raw JSON. The post itself only says \"during early access\". Nothing in docs/ records that this name is cleared to publish. If it is a pre-release internal name, a public repo would leak it, and it is in history as well as the tree.",
+   "evidence": "`git grep -cI` for the id gives 164 lines in about 30 tracked files, including results/raw/wsl-2026-12-16/calls_<id>.json, results/env.tsv, results/calls.tsv, results/album_bound.tsv, docs/results.md:10,108,240,247,266,269,275, analysis/summary.py, bench/calls.py and results/probe/upload/upload_probe.py. `git log --all --oneline -S <the id>` gives 25 commits, the earliest being 1d26c87 and 14f99d0. Grepping docs/*.md and README.md for confidential, NDA, codename or embargo finds nothing. The post (_posts/2026-12-23-lyria4-christmas-album.md:29) says only \"during early access\".",
+   "action": "Owner to confirm the model id is public. If it is not, rename it everywhere (for example to `early-access`), including the calls_*.json file name and the env.tsv and calls.tsv rows. Then add it to the same filter-repo --replace-text pass already planned for R5-1.",
+   "lens": "publish",
+   "verified": true,
+   "verdict": "The facts check out. `git grep -cI` for the id lists 50 tracked files. The name sits in docs/results.md:10,240,247,266,269,275, in docs/brief.md:4, docs/journal.md and docs/notes.md, and in the raw file name calls_<id>.json. The post (line 29) only says \"during early access\" and uses `lyria-4` everywhere. docs/brief-song.md:11-14 records that the EAP falls under a Trusted Tester Agreement. The terms quoted there only forbid posting before launch, and launch has happened. docs/demo/brief.md:24 says \"Confidentiality terms: none now (Lyria 4 and Omni Flash are launched; EAP participation may be mentioned)\". That clears the products and the fact of taking part, but it never says the pre-release model ID the early-access model id may be published. TTAs usually cover such names. The name is a model ID, not a credential or host name, the launch terms have lapsed and docs/brief.md:101 says the repo is not public yet. So this is an owner check plus a possible rename or history rewrite before going public, not a confirmed leak: medium, not high."
+  },
+  {
+   "kind": "code",
+   "severity": "low",
+   "claim": "No script makes the album MP3s that the page plays. scripts/master.py writes only 24-bit WAVs and master.json. The README says master.py 'masters the twelve final takes into final/album/', but final/album/*.mp3 and demo/audio/*.mp3 (192 kbps) come from a step that isn't in the repo.",
+   "evidence": "In the clone, master.py ran cleanly and rewrote only final/album/*.wav and master.json (byte-identical). The MP3 timestamps stayed at clone time. scripts/master.py line 31: dst = f\"final/album/{n:02d}-{slug}.wav\". `grep -rn 'libmp3lame|b:a'` over scripts/, analysis/ and bench/ finds no WAV-to-MP3 step for final/album. demo/audio/01, 10 and 12 are byte-identical to final/album/*.mp3. ffprobe demo/audio/02-clocking-out.mp3 gives a bit rate of 192027.",
+   "action": "Have master.py also write the MP3 (same ffmpeg settings as the published files) to final/album/ and demo/audio/, or add the one-line encode command to the README's master.py sentence.",
+   "lens": "reproduce",
+   "verified": false
+  },
+  {
+   "kind": "readme",
+   "severity": "low",
+   "claim": "The README doesn't mention the tests or the folder layout. tests/ has a real CPU test of takes, locality and the case rule (7 pass via `uv run pytest`), and the repo has 14 top-level folders (archive, art, demo, final, site, takes, video, ...) that the README never introduces.",
+   "evidence": "README.md has no Development or Layout section. `uv run pytest -q` in the clone: '7 passed in 0.96s'. Top-level folders: LICENSE README.md analysis archive art bench demo docs final pyproject.toml results scripts site takes tests uv.lock video.",
+   "action": "Add a short Layout tree (takes/, bench/, analysis/, scripts/, demo/, final/, results/, docs/) and a one-line Development section: `uv sync && uv run pytest`.",
+   "lens": "reproduce",
+   "verified": false
+  },
+  {
+   "kind": "code",
+   "severity": "low",
+   "claim": "The README says the repo holds 'the scripts that made and mastered the album', but the batch that made the eleven first lyria-4 takes (xm1 to xm10 and the prompt for Paper Crowns, which went out without a theme) is not in the tree. bench/album_edits.sh starts from takes that already exist, via idof xm*. The post cites 'a slip in my batch script', and a reader cannot find that script.",
+   "evidence": "takes/log.jsonl line 93 (xm1: prompt starts with a blank theme). grep for the xm2 prompt text ('only one left in the office') finds only takes/xm2.md, so no script under bench/ or scripts/ issues the ten first prompts. bench/album_edits.sh line 13 onward uses --prev \"$(idof xmN)\".",
+   "action": "Add the batch script (or a short bench/album_first_takes.sh that rebuilds the ten calls from takes/log.jsonl with scripts/gen.py), or say in the README that the first takes' prompts live only in takes/log.jsonl.",
+   "lens": "provenance",
+   "verified": false
+  },
+  {
+   "kind": "provenance",
+   "severity": "low",
+   "claim": "The post's 'Start here' list says Pizza Christmas got 'swing sleigh bells added to a finished take, then a horn break, a new verse and a big-band ending'. The edit chain ran the other way: first the new ending (r2-pizza-a), then the lyric fixes (r3-pizza), then the bells (r5-pizza, the album track). The post's own later section tells it in the right order.",
+   "evidence": "README.md tracklist row 10: r5-pizza <- r3-pizza <- r2-pizza-a <- xm4. takes/log.jsonl line 138 is the r5-pizza bells request ('From 0:00 to 1:07 only ... add sleigh bells'), made after r2-pizza-a (map COPY [0:00.0-2:14.3], GENERATE [2:14.3-3:40.0] in takes/r2-pizza-a.md). Post _posts/2026-12-23-lyria4-christmas-album.md, 'Window 10' bullet.",
+   "action": "Change the bullet to 'a horn break, a new verse and a big-band ending past the old last chorus, then swing sleigh bells', or drop 'then'. The upbeat tone can stay.",
+   "lens": "provenance",
+   "verified": false
+  },
+  {
+   "kind": "readme",
+   "severity": "low",
+   "claim": "The README table says the edit chain lists the first take on the right, but track 1's chain stops at r3-overture-b and leaves out al0-overture, the real first take (r3-overture-b's parent in takes/log.jsonl). It also skips the local step r4-overture-b-nodip between r4-overture-b and r4-overture-b-tight.",
+   "evidence": "README.md line 24: `r4-overture-b, r3-overture-b, from an uploaded bell riff; two bar-line cuts`. takes/log.jsonl: r3-overture-b <- al0-overture; r4-overture-b-tight (local-ffmpeg) <- r4-overture-b-nodip.",
+   "action": "Make the track 1 chain `r4-overture-b, r3-overture-b, al0-overture (from an uploaded bell riff); two bar-line cuts`.",
+   "lens": "code",
+   "verified": false
+  },
+  {
+   "kind": "code",
+   "severity": "low",
+   "claim": "Template leftovers remain. pyproject.toml still has the template's note about workloads needing 'a framework, an accelerator image' and 'docs/guide.md', which do not apply to this CPU-only repo. analysis/plots.py says it draws 'Figures from results/*.tsv', but it reads only takes/*.md, and its `tsv()` helper is never called.",
+   "evidence": "pyproject.toml lines 6-7. analysis/plots.py line 1 docstring, `def tsv(name)` (no caller), and MAPS/chunk_mask reading takes/<take>.md.",
+   "action": "Drop the template comment from pyproject.toml. Fix the plots.py docstring to say the figure is drawn from the chunk_mask in takes/<take>.md, and delete the unused `tsv()`.",
+   "lens": "code",
+   "verified": false
+  },
+  {
+   "kind": "publish",
+   "severity": "low",
+   "claim": "The private Cloudflare preview deployment URL, which carries the owner's workers.dev account subdomain, is committed in the journal.",
+   "evidence": "docs/journal.md:122, 130 and 138 have https://<preview-host>/... (the post's preview deployment on the owner's workers.dev account subdomain). `git log --all --oneline -S '<preview-host>'` gives 9509565, db295ea and cb65ba8.",
+   "action": "Replace it with the public post URL, or with `<preview>`, in the trim. It can go into the same history rewrite if the owner wants it gone from old commits too.",
+   "lens": "publish",
+   "verified": false
+  },
+  {
+   "kind": "publish",
+   "severity": "low",
+   "claim": "LICENSE still has the template placeholder year.",
+   "evidence": "LICENSE:3 reads `Copyright (c) YEAR bzantium`.",
+   "action": "Change YEAR to 2026.",
+   "lens": "publish",
+   "verified": false
+  },
+  {
+   "kind": "code",
+   "severity": "low",
+   "claim": "The working-tree secret scan never reaches 0 hits. docs/reviews/R5/decisions.md line 3 writes out the private-host pattern literally (tailnet host-name suffix, CGNAT range), so `.cache/secret-scan.txt` records 1 working-tree hit at HEAD 939d501. The same line claims the tree has 0 hits. A phase-gate check that wants 0 hits, or a reader rerunning the scan, sees a hit that is only text about the scan.",
+   "evidence": "`bash scripts/check_secrets.sh` prints `== working tree` followed by `docs/reviews/R5/decisions.md:3: ... check_secrets.sh now flags home paths, <tailnet host names> and <CGNAT> addresses (working tree 0 hits, history 16)`. .cache/secret-scan.txt reads `working tree hits: 1` at commit 939d501. The scan also finds 33 history lines, not the 16 the decision line states.",
+   "action": "Reword that line so it does not contain the literal patterns (for example \"tailnet host names and CGNAT addresses\"), correct the history count, and rerun the scan so it records 0 working-tree hits.",
+   "lens": "publish",
+   "verified": false
+  }
+ ],
+ "dropped": 0,
+ "unverified": 0,
+ "note": "Saved from the orchestrator's R6 output. The preview host (owner's workers.dev subdomain) and the literal scan patterns in R6-15 are written as placeholders so this file does not repeat what R6-13 and R6-15 flag."
+}

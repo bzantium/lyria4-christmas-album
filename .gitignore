@@ -1,0 +1,20 @@
+
+# Large or private run output stays out of git; link it from docs/results.md instead.
+*.env
+*.log.tmp
+*.pyc
+.cache-http.log
+.cache/
+.env
+.venv/
+__pycache__/
+results/raw/**/*.pb
+results/raw/**/*.trace*
+results/raw/**/*.xplane*
+results/raw/**/hlo/
+
+# Album page source media live in the album-v1 release (scripts/fetch_media.sh), not in git.
+art/*.png
+video/*.mp4
+# scripts/master.py rebuilds the WAV masters from takes/; only the MP3s are kept.
+final/album/*.wav

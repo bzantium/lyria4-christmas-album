@@ -1,0 +1,123 @@
+{
+ "gaps": [
+  {
+   "kind": "text",
+   "severity": "high",
+   "claim": "The promise in docs/brief.md still says a request that 'lays an instrument over existing sections' comes back with no map, and still calls E6 open. E6 ran and came back the other way: the layer-only request on a fresh parent (x-layer-xm5) kept its map and is case (a), as r2-crowns did. In the data, the map was lost only when a layer request was made on an edited parent: 1 of 11 kept a map there, against 2 of 2 layer requests on fresh parents and 4 of 5 non-layer requests on edited parents (x-lines-al6, r3-pizza, r4-overture-a/b kept a map; r3-clock lost it). The E6 rule in plan.md, fixed before the calls, says the post names neither cause on its own, but the promise and the twist row still name the layer.",
+   "evidence": "docs/brief.md Promise ('or lays an instrument over existing sections, it comes back with no map'; 'Open (E6) ... stays until E6 decides'); docs/plan.md E6 status 'both mapped, both (a)' and E6 decision rule ('Otherwise (both keep or both lose) the post names neither as the cause'); docs/results.md AUTO:album_2x2 and AUTO:round2 (x-layer-xm5 map yes, case a); r4-pizza and r5-pizza are layer-only requests placed by seconds on edited parents, and both lost the map",
+   "action": "Rewrite the promise sentence and the twist row ('The bells that lost the map') under the E6 'neither' branch, as 'a layer request on a song that was already an edit', citing the 1-of-11 vs 2-of-2 vs 4-of-5 cells. Name r2-crowns and x-layer-xm5 as the layer requests that kept their map. Delete the 'Open (E6)' clause, requote the counts by cell, and get the owner's OK on the changed promise wording.",
+   "cost": "",
+   "where": "body",
+   "lens": "method, repro",
+   "verified": true,
+   "verdict": "Confirmed. brief.md still has the promise sentence 'or lays an instrument over existing sections, it comes back with no map', the clause 'Open (E6) ... the layer wording stays until E6 decides', and the twist row 'wording follows E6'. plan.md marks E6 done ('both mapped, both (a)'), and the E6 rule fixed before the calls says that when both keep the map, the post names neither cause. results.md AUTO:album_2x2 plus AUTO:round2 give the counts the gap quotes. Layer requests on edited parents: 1 of 11 kept a map (r2-train). Layer requests on fresh parents: 2 of 2 (r2-crowns, x-layer-xm5). Non-layer requests on edited parents: 4 of 5 (r3-pizza, r4-overture-a/b, x-lines-al6 kept it; r3-clock lost it). So the promise and the twist heading name a cause that E6 ruled out. The fix changes the promise sentence and a section heading, so it lands in the body and needs the owner's OK."
+  },
+  {
+   "kind": "text",
+   "severity": "medium",
+   "claim": "The twist presents a map-less take whose 'whole song is lightly redrawn' as the failure. But the lyria-4 'change nothing' take is also map-less and lightly redrawn (whole 0.234, 0 to 20 s 0.249). Four of the ten map-less layer takes sit at or under that no-op level on 0 to 20 s. The two groups are also scored differently. Unmapped takes are scored by whole_rel, which includes the windows the request asked to change (every Chorus, the new lines). Mapped takes are scored on COPY windows only, which leave those windows out. So the collateral change in unmapped takes is overstated, and the contrast is not like for like.",
+   "evidence": "results/raw/wsl-2026-12-16 pair_E5 first20_rel: r2-lights 0.217, r2-pizza-b 0.237, r2-snow 0.239, r5-pizza 0.242, against pair_E7-noop first20_rel 0.249; others 0.33 to 0.44. docs/results.md E5 text: unmapped are '(b) or (c) by its whole-song rel'",
+   "action": "For each unmapped album take, measure rel only on windows outside the sections the request names (from the parent sheet). Put that next to the COPY medians (0.10 to 0.16) and the lyria-4 no-op. In the post, say the cost of losing the map is 'everything re-rendered like a change-nothing request, instead of COPY-close', unless the outside-section numbers show more than that. No new calls are needed.",
+   "cost": "",
+   "where": "repo",
+   "lens": "method",
+   "verified": true,
+   "verdict": "The numbers check out. On 0 to 20 s, four of the ten unmapped layer takes sit at or under the lyria-4 no-op level of 0.2486: r2-lights 0.217, r2-snow 0.239, r2-pizza-b 0.237, r5-pizza 0.242. results.md E5 does score unmapped takes by whole_rel, which includes the sections the request asked to change, while mapped takes are scored on COPY windows only. So 'the whole song is lightly redrawn', as a contrast with 'about as close as change nothing', says more than the data shows. The lyria-4 no-op is itself map-less and lightly redrawn (0.234). That makes the measured cost of losing the map closer to 'no record of what changed, everything at the no-op level' than to extra damage outside the edit. Still, the headline (no map comes back) does not depend on this. The fix is a measurement in the repo (rel outside the named sections, from existing audio, no new calls) and at most one sentence of rewording in the twist. That makes it a repo rigor fix at medium, not a body change."
+  },
+  {
+   "kind": "code",
+   "severity": "medium",
+   "claim": "Case (a) only checks that the COPY windows sit at the no-op level. It never checks how much of the song the map keeps, so edits that regenerated most of the song count the same as true one-part edits. r2-crowns is the only fresh-parent layer request that kept its map, and it is the case the brief and E6 text cite. Its map is 41% COPY and 59% GENERATE across three spans, and its whole_rel is 0.98, close to a fresh regeneration (1.39 to 1.42). xm8-lyrics is (a) with 18% COPY (whole_rel 0.51), and r2-train is (a) with 37% COPY. al1-outro, also (a), is 98% COPY.",
+   "evidence": "Recomputed from results/raw/wsl-2026-12-16/pair_E5-album_*.json spans (sum n by kind): r2-crowns copy share 0.41 (C0-35.8 G35.8-71 C71-95 G95-129.9 C129.9-144.6 G144.6-200); xm8-lyrics 0.18; r2-train 0.37; al1-outro 0.98. docs/results.md AUTO:album shows these rows as case a with no extent column.",
+   "action": "In analysis/summary.py, add a copy_share column (COPY windows / all windows) to AUTO:album and AUTO:round2. In E5, add one sentence noting that r2-crowns asked to re-make the last Chorus and outro and came back mostly GENERATE, so it is weak evidence that 'a layer keeps the map'.",
+   "cost": "",
+   "where": "repo",
+   "lens": "repro",
+   "verified": true,
+   "verdict": "The numbers check out against the raw span files (sum of n by kind): r2-crowns 0.41 COPY (whole_rel 0.98), xm8-lyrics 0.18 (0.51), r2-train 0.37 (0.30), al1-outro 0.98. al4-extend2 is 0.0 and is already split out. AUTO:album and AUTO:round2 have no column for how much of the song the map kept, so case (a) only shows that the COPY windows hold the no-op level, not that the edit stayed small. A reader who takes 'change one part, the rest comes back' at its word will ask this. Part of the gap overreaches, though. The r2-crowns request named many parts (lines in every Chorus, a layer in every Chorus, re-make the final Chorus and the outro), so a mostly GENERATE map is what was asked for. The map stayed accurate (COPY 0.09 to 0.15), so r2-crowns still stands as a layer request on a fresh parent that kept its map, which is the only role plan.md and the journal give it. The headline does not depend on this. Fix: a copy_share column in analysis/summary.py, plus one E5 note that some (a) edits, xm8-lyrics and r2-crowns, rewrote most of the song inside an accurate map."
+  },
+  {
+   "kind": "scope",
+   "severity": "medium",
+   "claim": "Park the x-lines-al6 surprise instead of carrying it as a 'candidate one-line note for the draft'. The second EDIT span over the Bridge (1:54 to 2:12) that the request didn't ask for, where an edit of an edit redoes the parent's edit, came from one call. It is a side question below E6, and no section in the structure has a place for it. In the twist section it would muddy the cases the post does name.",
+   "evidence": "docs/journal.md round 2 'Surprise (first level) ... candidate one-line note for the draft'; docs/results.md lines 190-193; docs/notes.md Parked threads has no entry for it; docs/brief.md Structure has no slot for it",
+   "action": "Add a Parked threads entry in docs/notes.md (seen: x-lines-al6 second EDIT span, rel 0.28, sheet repeats 'strip the bridge down'; next: repeat lines-only edits on two edited parents; why parked: it doesn't change whether the rest stays close). Leave the paragraph in results.md and drop it from the draft notes. The post loses nothing.",
+   "cost": "",
+   "where": "repo",
+   "lens": "scope",
+   "verified": true,
+   "verdict": "Confirmed. journal.md round 2 calls the second EDIT span in x-lines-al6 (1:54 to 2:12, rel 0.28, the sheet repeats the parent's edit) a 'candidate one-line note for the draft'. notes.md Parked threads has no entry for it, and the brief's structure has no slot for it. The finding rests on one call and is a side question to the E6 cases the twist section names. It doesn't touch whether the rest stays close, so it belongs in a parked entry, with the paragraph kept in results.md. That is a side question to park (medium under the rubric). The fix is in the repo, and the post loses nothing."
+  },
+  {
+   "kind": "experiment",
+   "severity": "low",
+   "claim": "E6 decides the cause from one call per cell. Yet the same request is known to flip map presence: the Korean duet request kept its map in 3 of 4 tries (x-e3-3 lost it), and the word-placed request came back mapped in 1 of 4 (x-e6-3). At that flip rate, a single mapped take in each off-diagonal cell cannot show that the cell keeps its map. The 'neither alone' reading may be chance. The cap has USD 0.10 left (4.90 of 5.00 spent).",
+   "evidence": "docs/plan.md E6 'repeats 1 per cell'; docs/results.md AUTO:cases rows E3-duet x-e3-3 (map no) and E3-wording x-e6-3 (map yes); docs/results.md E6 text 'one call per cell'",
+   "action": "Either repeat x-layer-xm5 and x-lines-al6 twice each (4 calls, needs the owner to raise the cap), or state in results.md E6 that n=1 per cell and that the same request flipped its map in 1 of 4 tries on the early-access model. In that case the post's cause sentence stays at 'seen in 10 of 11'.",
+   "cost": "lyria-4, 4 calls, USD 0.40 (over the USD 5.00 cap by 0.30; owner approval needed), about 3 min wall time",
+   "where": "repo",
+   "lens": "method",
+   "verified": true,
+   "verdict": "Each E6 cell does have n=1 (plan.md 'repeats 1 per cell'), and the Korean rows show the map can flip between tries of the same request (x-e3-3 lost it, x-e6-3 gained one). But the files already handle this. results.md E6 says 'one call per cell', and journal.md says the post words E6 'as cases, not a rate'. The E6 rule fixed in plan.md also sends 'both keep' to the cautious branch: the post names no cause and only says layer requests on edited parents lost the map (10 of 11), citing the E6 takes as cases that don't fit. A single mapped take is enough to show that a layer on a fresh parent can keep its map, and r2-crowns is a second such case. The flip-rate evidence comes from the the early-access model Korean chain, a different model and different requests, so it does not transfer cleanly. What remains: the results.md sentence 'neither the layer alone nor the edited parent alone loses the map' reads as general. Fix: reword it to 'can keep the map' and add one line on the observed flips. No new calls; the cap is not raised."
+  },
+  {
+   "kind": "experiment",
+   "severity": "low",
+   "claim": "Case (a) checks only that COPY windows stay at the no-op level. It never checks that the map is no larger than what was asked, so a map that takes most of the song still counts as 'changes only that part'. xm8-lyrics is (a) with 18% of the song in COPY. r2-crowns, one of the two layer-on-fresh cases now used as evidence that layers keep the map, regenerated 61% of the song as GENERATE (whole_rel 0.98). x-lines-al6 added an EDIT span over the Bridge that nobody asked for.",
+   "evidence": "pair_E5-album_xm8__xm8-lyrics.json spans: COPY 0-9.9 and 74.3-96 only (COPY share 0.18); pair_E5-album_xm1__r2-crowns.json: three GENERATE spans, COPY share 0.39; docs/results.md E6 paragraph on x-lines-al6's 1:54-2:12 span",
+   "action": "Add a copy_share column to AUTO:album, plus a hand check that each map span matches a section or second range the request named. Report (a) with a large or unrequested map apart from the others, and do not cite r2-crowns as a clean 'layer kept the map' case without noting that its Choruses were fully regenerated.",
+   "cost": "",
+   "where": "repo",
+   "lens": "method",
+   "verified": true,
+   "verdict": "The mechanism is real: the case (a) rule in results.md E5 checks only COPY rel against the no-op level, not map size or whether the map matches the request. The span numbers also check out. xm8-lyrics has COPY only at 0-9.9 s and 74.3-96 s (about 18% of 175.6 s). r2-crowns has three GENERATE spans, COPY about 39%, whole_rel 0.98. But in the cited cases the large maps are what was asked for. xm8-lyrics asked for line changes in the Pre-Choruses, Bridge, first Verse and every Chorus. r2-crowns asked for lyric changes and a layer in every Chorus, plus a remake of 'the final Chorus and everything after it'. x-lines-al6's unrequested Bridge EDIT span is already disclosed in results.md E6. So none of them is a map that broke the 'rest stays close' promise. A short repo caveat is enough. Add a copy_share column or a note to AUTO:album. Wherever r2-crowns is cited as a layer case that kept its map, add a clause that its Choruses came back as GENERATE spans (regenerated, not layered over) and that its request also remade the ending."
+  },
+  {
+   "kind": "scope",
+   "severity": "low",
+   "claim": "Close the experiments stage now and spend nothing more on the layer or edited-parent cause. E6 answered E2-1 with the 'neither' branch of the rule that was fixed before the calls, so the post words it as cases (r2-snow vs x-lines-al6, r2-crowns, x-layer-xm5), not as a cause. Another cell or repeat (with the USD 0.10 left, or by raising the cap) would be a third-level follow-up (layer, then E6, then replicating E6). Either result leaves the twist sentence as it is, because one call per cell can't give a rate. The post loses nothing.",
+   "evidence": "docs/plan.md E6 decision rule ('Otherwise (both keep or both lose) the post names neither'); docs/results.md AUTO:round2 (both cells mapped, case a); docs/journal.md round 2 ('one call per cell, so the post words it as cases, not a rate'); Lyria-4 USD 4.90 of 5.00 spent",
+   "action": "Mark exp-review-2 done after this review and plan no new Lyria calls. In plan.md, write that E6 is closed under the 'neither' branch and that the remaining USD 0.10 is held only for a retry of a failed call.",
+   "cost": "",
+   "where": "repo",
+   "lens": "scope",
+   "verified": true,
+   "verdict": "Partly real. The E6 'neither' branch is confirmed: plan.md has the rule fixed before the calls, the E6 row says 'done (round 2): both mapped, both (a)', and the journal applies the 'both keep' branch and says 'cases, not a rate'. No file plans another Lyria call, and USD 0.10 is left, so the third-level follow-up the gap warns about is not actually on the table. What is still loose is bookkeeping. brief.md still reads 'Open (E6) ... the layer wording stays until E6 decides', plan.md has no explicit closed note, and phase.md still has exp-review-2 unchecked. These are small repo fixes. The post changes nothing."
+  },
+  {
+   "kind": "code",
+   "severity": "low",
+   "claim": "bench/locality.py placement() labels any request containing a time like 3:20 as 'seconds', including times that only give a target total length. r2-crowns ('the song may run to about 3:20') is a quoted-lines request, and al4-extend2 ('about 3:40 in total') places its change by naming the Bridge, yet both show up as 'seconds' in AUTO:album. The placed/unplaced counts don't change, but the placement column is wrong for these rows.",
+   "evidence": "bench/locality.py:54 `if re.search(r\"\\d:\\d\\d\", prompt): return \"seconds\"`; takes/log.jsonl prompts for r2-crowns and al4-extend2; docs/results.md AUTO:album placement column",
+   "action": "Match only time ranges or 'from m:ss' or 'at m:ss' phrasing (or skip times that follow 'run to' or 'in total'), rerun analysis/summary.py, and check that the AUTO:album_2x2 counts stay the same.",
+   "cost": "",
+   "where": "repo",
+   "lens": "repro",
+   "verified": false
+  },
+  {
+   "kind": "scope",
+   "severity": "low",
+   "claim": "The Korean test bed still has two body serves entries that point at sections which left the post. E1 serves 'one sentence per step', but the steps are now album takes. E3 serves 'one clause in The bells that lost the map', but the twist already has its own unplaced case (al3-remix) and its own no-op level (E7). The P1-3 drift result (r8 vs e3 0.23, vs e6 0.62) feeds no sentence in the album structure.",
+   "evidence": "docs/plan.md E1 serves 'one sentence per step', where body; E3 serves 'one clause in \"The bells that lost the map\" at most'; docs/brief.md Structure keeps exactly one Korean sentence, in 'What stays the same' (E2 5 of 5)",
+   "action": "In plan.md, change E1 to 'repo (Korean test bed; the figure is drawn from E5 album pairs)' and change E3 to 'repo only'. Keep the single Korean sentence in 'What stays the same' and cut the E3 clause from the twist. The post loses one clause that the album data already covers.",
+   "cost": "",
+   "where": "repo",
+   "lens": "scope",
+   "verified": false
+  },
+  {
+   "kind": "scope",
+   "severity": "low",
+   "claim": "The twist section is still sized (250 words, the largest step) for a cause it can no longer name. After E6, its content is a count (10 of 11 layer edits on edited parents lost the map), three counter-cases and al3-remix. That is a smaller part of the story than the edit steps the promise leads with.",
+   "evidence": "docs/brief.md Structure: twist 'The bells that lost the map' 250 words vs steps 200 to 250; docs/plan.md E6 rule 'neither' branch; docs/results.md AUTO:album_2x2",
+   "action": "Cut the twist to about 150 to 180 words: the count, r2-snow vs x-lines-al6 as the one clean pair, al3-remix, and a pointer to results.md for r2-crowns and the E6 takes. The post loses nothing it can support.",
+   "cost": "",
+   "where": "repo",
+   "lens": "scope",
+   "verified": false
+  }
+ ],
+ "dropped": 0,
+ "unverified": 0
+}

@@ -1,0 +1,2 @@
+model	calls	ok	failures	fresh_s_min_med_max	edit_s_min_med_max	usd	source
+lyria-4	49	49	none	26 / 34.9 / 43.1	25.7 / 34.5 / 42.4	4.90	wsl-2026-12-16/calls_lyria-4.json

@@ -1,0 +1,177 @@
+{
+  "lines": [
+    {
+      "start": 10.4,
+      "end": 15.3,
+      "section": "Verse 1",
+      "text": "There are pinecones glued into a ring"
+    },
+    {
+      "start": 15.6,
+      "end": 20.8,
+      "section": "Verse 1",
+      "text": "I made it out of wire and string"
+    },
+    {
+      "start": 21.0,
+      "end": 26.0,
+      "section": "Verse 1",
+      "text": "But the branches come right off the tree"
+    },
+    {
+      "start": 26.2,
+      "end": 31.4,
+      "section": "Verse 1",
+      "text": "Should've just bought one for twelve ninety-three"
+    },
+    {
+      "start": 31.6,
+      "end": 37.0,
+      "section": "Chorus",
+      "text": "It's just a tree and there's no one here"
+    },
+    {
+      "start": 37.3,
+      "end": 42.4,
+      "section": "Chorus",
+      "text": "But me and my Christmas cheer"
+    },
+    {
+      "start": 42.8,
+      "end": 48.0,
+      "section": "Chorus",
+      "text": "The house is cold but still it feels so good"
+    },
+    {
+      "start": 48.3,
+      "end": 53.4,
+      "section": "Chorus",
+      "text": "Just me like I knew I would"
+    },
+    {
+      "start": 54.0,
+      "end": 59.5,
+      "section": "Verse 2",
+      "text": "I'm not gonna say I'm fine"
+    },
+    {
+      "start": 60.0,
+      "end": 64.5,
+      "section": "Verse 2",
+      "text": "I'm telling the cat"
+    },
+    {
+      "start": 64.7,
+      "end": 69.5,
+      "section": "Verse 2",
+      "text": "One string of lights is all that shines"
+    },
+    {
+      "start": 69.8,
+      "end": 74.5,
+      "section": "Verse 2",
+      "text": "But we're not so sad"
+    },
+    {
+      "start": 74.8,
+      "end": 79.5,
+      "section": "Bridge",
+      "text": "I'm wrapping the gifts I didn't get"
+    },
+    {
+      "start": 80.0,
+      "end": 84.8,
+      "section": "Bridge",
+      "text": "I'm making a point to be my best"
+    },
+    {
+      "start": 85.0,
+      "end": 89.8,
+      "section": "Bridge",
+      "text": "I'm running out of double tape"
+    },
+    {
+      "start": 90.0,
+      "end": 95.0,
+      "section": "Bridge",
+      "text": "This present's gonna be so late"
+    },
+    {
+      "start": 95.5,
+      "end": 100.8,
+      "section": "Chorus",
+      "text": "It's just a tree and there's no one here"
+    },
+    {
+      "start": 101.0,
+      "end": 106.0,
+      "section": "Chorus",
+      "text": "But me and my Christmas cheer"
+    },
+    {
+      "start": 106.3,
+      "end": 111.4,
+      "section": "Chorus",
+      "text": "The house is cold but still it feels so good"
+    },
+    {
+      "start": 111.8,
+      "end": 117.0,
+      "section": "Chorus",
+      "text": "Just me like I knew I would"
+    },
+    {
+      "start": 117.5,
+      "end": 123.0,
+      "section": "Verse 3",
+      "text": "I'm not gonna say I'm fine"
+    },
+    {
+      "start": 123.5,
+      "end": 128.0,
+      "section": "Verse 3",
+      "text": "I'm telling the cat"
+    },
+    {
+      "start": 128.3,
+      "end": 133.4,
+      "section": "Verse 3",
+      "text": "One string of lights is all that shines"
+    },
+    {
+      "start": 133.8,
+      "end": 138.5,
+      "section": "Verse 3",
+      "text": "But we're not so sad"
+    },
+    {
+      "start": 138.8,
+      "end": 143.8,
+      "section": "Final Chorus",
+      "text": "The socks are hung and the tree is lit"
+    },
+    {
+      "start": 144.1,
+      "end": 149.2,
+      "section": "Final Chorus",
+      "text": "There are no photos on the mantelpiece"
+    },
+    {
+      "start": 149.6,
+      "end": 154.5,
+      "section": "Final Chorus",
+      "text": "This year is mine and mine only"
+    },
+    {
+      "start": 155.0,
+      "end": 160.0,
+      "section": "Final Chorus",
+      "text": "Just me like I knew I would"
+    }
+  ],
+  "instrumental_spans": [
+    [0.0, 10.0],
+    [160.0, 176.0]
+  ],
+  "diction": "The pronunciation is generally clear and easily understood, with largely natural American English articulation allowing the lyrics to be easily transcribed."
+}

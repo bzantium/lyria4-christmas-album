@@ -1,0 +1,38 @@
+{
+ "overall": 5,
+ "strengths": [
+  "Festive orchestral arrangement",
+  "Good melodic development from the initial motif"
+ ],
+ "issues": [
+  {
+   "time": "0:00",
+   "kind": "mix",
+   "severity": "medium",
+   "what": "Intro bells are too dry and quiet.",
+   "fix": "Add hall reverb and boost level by 2dB."
+  },
+  {
+   "time": "0:16",
+   "kind": "seam",
+   "severity": "medium",
+   "what": "Abrupt volume and instrumentation jump at the edit point.",
+   "fix": "Automate volume for a smoother transition and add a subtle cymbal swell."
+  },
+  {
+   "time": "0:38",
+   "kind": "mix",
+   "severity": "low",
+   "what": "Low-mid frequency buildup in the orchestral section.",
+   "fix": "Apply a 2dB cut at 250Hz on the strings and brass."
+  },
+  {
+   "time": "0:58",
+   "kind": "ending",
+   "severity": "high",
+   "what": "Final chord cuts off abruptly without a natural decay.",
+   "fix": "Add a long reverb tail to the master bus and fade out smoothly."
+  }
+ ],
+ "verdict": "fix then release"
+}

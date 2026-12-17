@@ -1,0 +1,111 @@
+{
+ "gaps": [
+  {
+   "kind": "experiment",
+   "severity": "high",
+   "claim": "The narrowed promise says a request loses the map when it 'lays an instrument over existing sections'. In the album data that is confounded with the parent being an edit. All 11 placed requests that came back unmapped were made on a parent that was itself an edit (round 2 to 5). None of the 21 placed requests on a fresh xm*/al0 parent lost the map. That includes r2-crowns, which adds 'soft tubular chimes and sleigh bells on the off-beats' in every Chorus on fresh xm1 and came back mapped, with the choruses as GENERATE spans. The data cannot tell 'layer' apart from 'edit of an edit', so the post's stated cause is not supported.",
+   "evidence": "results/album.tsv joined with takes/log.jsonl (parent has a prev id). Unmapped placed rows r2-clock, r2-lights, r2-pizza-b, r2-santa, r2-screen, r2-snow, r2-sweater, r2-tape, r3-clock, r4-pizza and r5-pizza all have edited parents. r2-crowns (parent xm1, layer request) map=yes, spans in raw/wsl-2026-12-16/pair_E5-album_xm1__r2-crowns.json. docs/brief.md lines 14-17, docs/journal.md line 31.",
+   "action": "Break the confound with a 2x2 on lyria-4: one layer-only request (sleigh bells in every Chorus) on a fresh parent such as xm5 or xm6, and one lyric-only request by lines on an edited parent such as al5-stem or al6-bridge. Decision rule: if the layer on the fresh parent keeps its map and the lyric fix on the edited parent loses it, rewrite the promise around chain depth, not layers. Otherwise keep the layer wording and cite r2-crowns as the exception.",
+   "cost": "2 to 4 lyria-4 calls, USD 0.20 to 0.40, about 3 min. The cap is USD 5.00 and 46 calls (USD 4.60) are already spent, so this needs the owner's OK or a reallocation.",
+   "where": "body",
+   "lens": "method",
+   "verified": true,
+   "verdict": "The files confirm it. In takes/log.jsonl, 12 placed requests add an instrument layer: r2-santa, r2-clock, r2-sweater, r2-train, r2-snow, r2-lights, r2-screen, r2-crowns, r2-pizza-b, r2-tape, r4-pizza and r5-pizza. Eleven of them were made on a parent that was itself an edit. The only one on a fresh parent is r2-crowns (xm1, 'soft tubular chimes and sleigh bells on the off-beats' in every Chorus), and it came back mapped (album.tsv map=yes, case a). So layer and edit-of-an-edit are almost fully confounded, and the one case that separates them goes against the layer wording. The brief's counts also look wrong. It says '10 of 11' layer requests lost the map and '14 of 15' non-layer placed requests kept one. By the request text, r2-crowns is a second mapped layer request, so it is 10 of 12. The journal names only r2-train as the exception. Some data does point at layers: non-layer placed requests on edited parents kept the map 3 of 4 times (r3-pizza, r4-overture-a and r4-overture-b kept it, r3-clock lost it). So chain depth alone does not explain the pattern either. The promise sentence states a cause the data cannot single out, so the fix changes a headline sentence (body). The fix can be to run the 2x2 within the remaining USD 0.40 with the owner's OK. Without new calls, it can be to reword the promise so the layer case is not stated as the cause, and to correct the counts."
+  },
+  {
+   "kind": "text",
+   "severity": "high",
+   "claim": "The promise counts ('10 of 11 that add a layer lost the map; placed requests without such a layer got one 14 of 15 times') do not trace to any results file and do not match the rows. No file records which request adds a layer (the layer reading was done by hand). (1) r2-crowns adds a chimes and sleigh-bell layer in every Chorus but is counted as 'no layer'; classed correctly it is 10 of 12 and 13 of 14. (2) The denominators are cut differently: the layer group includes r2-tape (placed by sections), while the 15 non-layer requests count only lines and seconds requests, leaving out 7 mapped section-placed requests (al1-outro, al7-intro-remake and others) even though the brief says new intros and outros are included; over every placed non-layer request the count is 21 of 22. (3) Success is scored as map presence: al4-extend2 ('keep up to the end of the Bridge') got a map that is all GENERATE (0 to 134.3 s and 134.3 to 220 s, whole_rel 1.33, about a fresh regeneration), so by the promise's second half (rest comes back about as close as a no-op) it is a failure. This is not the H3 issue in P1-1: it is the brief's promise number falling back to map presence.",
+   "evidence": "docs/brief.md:15-17; docs/journal.md:31; takes/log.jsonl r2-crowns prompt; album.tsv placement x map counts: lines 3 yes/7 no, seconds 12/3, sections 7/1, unplaced 0/2; hand-reconstructed layer set r2-santa, clock, sweater, train, tape, snow, lights, screen, pizza-b, r4-pizza, r5-pizza (only r2-train mapped); results/album.tsv row al4-extend2 'map, no COPY span', whole_rel 1.3344; raw/wsl-2026-12-16/pair_E5-album_xm4__al4-extend2.json spans, first20_rel 1.2858; E1-regen whole_rel 1.39/1.42",
+   "action": "Add a hand-labelled 'layer' column (e.g. results/album_layer.tsv keyed by child with the qualifying prompt phrase) and a 'parent_is_edit' column, and have analysis/summary.py emit an AUTO block with the 2x2 counts (layer x outcome) over one stated denominator. Count 'map with at least one COPY span' (case a) as success, not map presence. Requote the promise in the brief and post from that table, and name al4-extend2 in the repo as a placed request that got a map but was fully regenerated (the post can say a map that covers everything is possible).",
+   "cost": "",
+   "where": "body",
+   "lens": "method, repro",
+   "verified": true,
+   "verdict": "Confirmed from the files. The 10-of-11 and 14-of-15 counts appear only in brief.md and journal.md. No results file has a layer column, so the layer labels were assigned by hand. (1) The r2-crowns prompt in takes/log.jsonl asks for 'soft tubular chimes and sleigh bells on the off-beats' in every Chorus, a layer over existing sections, and album.tsv shows it got a map. Classed as a layer request, the counts become 10 of 12 and 13 of 14. (2) Reconstructing the 15 from album.tsv gives the lines and seconds rows minus the layer set, which leaves out the 7 mapped section-placed non-layer requests (al1-outro, al4-extend, al7-intro-remake and others). The layer side, however, includes r2-tape, which is section-placed. That is inconsistent with the journal's 'new intros, outros and endings included'. (3) al4-extend2 is counted as a success, but pair_E5-album_xm4__al4-extend2.json has only GENERATE spans (0 to 134.3 s and 134.3 to 220 s), whole_rel 1.33 and first20_rel 1.29. That is at the level of a fresh regeneration (1.39 to 1.42), even though the request asked to keep everything up to the Bridge. It is a placed, non-layer request that got a map but fails the second half of the promise. The direction of the narrowed promise survives, but the quoted counts are wrong and do not trace to a file. al4-extend2 is also a counterexample the promise sentence does not allow for. Both affect what the post's promise and headline can claim."
+  },
+  {
+   "kind": "scope",
+   "severity": "high",
+   "claim": "The post's structure and the plan's serves column still follow the Korean one-song chain (r8 -> e1 -> e2 -> e3 -> e6: 'Fix two lines', 'Add a verse and a key change', 'Add a second voice', 'The word it would not say'). Gate A turned the post into the twelve-track English Christmas album and moved the Korean chain to the repo as the first test bed. As planned, about 1,100 of the 1,740 body words would tell the story of a song that is not on the album. E2 (5 repeats) and the E3 Korean wording takes (8 pronunciation requests) feed only those sections.",
+   "evidence": "docs/brief.md Structure table (hook 'five edits, one song', twist on the pronunciation request) vs docs/brief.md Gate A ('The Korean chain (r8 -> e6) and its measurements stay in the repo as the first test bed'); docs/plan.md serves: E2 -> 'Fix two lines', E3 -> 'The word it would not say'",
+   "action": "Rebuild the structure table on the album spine: one step section per kind of edit, using album takes (al2-lines, al4-extend, al9-duet, al7-intro). The twist becomes 'adding a layer across sections loses the map', from the r2-* rows in results/album.tsv, plus al3-remix as the unplaced (c) case. The Korean chain shrinks to one sentence in 'What stays the same' that gives E2's 5 of 5 and the no-op reference, with the full tables kept in docs/results.md. Close P1-4 (the pronunciation check by ear) and P1-8 (the duet repeats) as not needed, since their sections leave the post. The post loses only the 불터 anecdote, and the album has its own twist.",
+   "cost": "",
+   "where": "body",
+   "lens": "scope",
+   "verified": true,
+   "verdict": "Confirmed. The Structure table in docs/brief.md still uses the Korean chain: the hook reads 'five edits, one song', and the sections are 'Fix two lines', 'Add a verse and a key change', 'Add a second voice' and 'The word it would not say' (the pronunciation twist). Gate A in the same file makes the post the Christmas album and moves the Korean chain (r8 -> e6) to the repo as the first test bed. docs/plan.md still maps E2 and E3 to those Korean sections, and E5 (the album pairs in results/album.tsv, including al2-lines, al4-extend, al9-duet, al7-intro, the r2-* layer rows and al3-remix as case c) maps only to 'What stays the same'. The narrowed promise is backed by the album numbers (10 of 11 layered requests lost the map, 14 of 15 placed ones kept it), but as planned most of the body would tell a song that is not on the album. Rebuilding the structure on album takes changes what the post shows."
+  },
+  {
+   "kind": "experiment",
+   "severity": "medium",
+   "claim": "'About as close as a change-nothing request' is anchored to two no-op edits made on the early-access model (Korean song r8, 0.19 and 0.20). No no-op was run on lyria-4 or on any album song. Yet E5 classifies every lyria-4 album edit against that the early-access model level. Several unmapped album edits are 'lightly redrawn' at whole_rel 0.21 to 0.30 (r2-lights 0.21, r2-pizza-b 0.25, r2-screen 0.26), which sits right at the borrowed no-op level. A lyria-4 no-op could land lower (album COPY windows run 0.10 to 0.16) or come back mapped. Either way the 'lightly redrawn' versus 'kept' line for the album is uncalibrated.",
+   "evidence": "raw/wsl-2026-12-16/pair_E1-noop_r8__x-noop-1.json and -2.json, the early-access model. No E1-noop row with lyria-4 in docs/results.md. Rows in the E5 table of docs/results.md.",
+   "action": "Run 'return this exact song' twice on lyria-4 against one album parent (e.g. xm5). Report its map, its whole_rel and its first20_rel as the album's no-op level. Re-score E5 (b) against that level.",
+   "cost": "2 lyria-4 calls, USD 0.20, about 2 min (needs the owner's OK, since only USD 0.40 is left under the USD 5.00 cap)",
+   "where": "repo",
+   "lens": "method",
+   "verified": true,
+   "verdict": "Confirmed. The only no-op runs are E1-noop x-noop-1 and x-noop-2 on r8 (results.md lines 45-46, 0.197 and 0.185), made with the early-access model. takes/log.jsonl has no lyria-4 no-op call. E5 (results.md line 103) still scores album edits against 'the no-op level', and the promise's 'about as close as a change-nothing request' on the album borrows that the early-access model number. The headline still holds without a lyria-4 no-op: the album COPY windows (0.10 to 0.16) sit below 0.19 either way. What is uncalibrated is the b-versus-untouched line for the unmapped edits at whole_rel 0.21 to 0.30. That is a noise-floor or control check that the headline does not depend on, so it is medium and goes to the repo. It costs 2 calls (USD 0.20), which fits in the USD 0.40 left but needs the owner's OK."
+  },
+  {
+   "kind": "text",
+   "severity": "medium",
+   "claim": "The E5 decision rule was written after the album runs. Its copy_fit escape clause is the only reason three edits count as (a). In r2-overture, r3-overture-a and r3-overture-b, the kept 0 to 12 s bell riff comes back with copy_rel 0.31 to 0.42, about twice the no-op level. Their copy_gain is 0.59 to 0.70, so the kept span came back 3 to 4.7 dB quieter. After one gain per span, copy_fit (0.06 to 0.07) drops to near the MP3 re-encode floor (0.05). That is suspiciously better than any other COPY span, and it fits only 24 windows. A part that returns several dB quieter is not 'about as close as change nothing' for a listener.",
+   "evidence": "docs/results.md E5 ('This rule was set after the album runs'). results/album.tsv rows r2-overture, r3-overture-a and r3-overture-b (copy_rel, copy_fit, copy_gain). raw/.../pair_E5-album_al0-overture__r3-overture-a.json COPY span n=24.",
+   "action": "Score E5 with the same copy_rel rule as E1 and E3. Report the overture edits as a separate 'kept but level-shifted' case in the repo, in one sentence. Don't fold them into (a) by a rule chosen after the data.",
+   "cost": "",
+   "where": "repo",
+   "lens": "method",
+   "verified": true,
+   "verdict": "Confirmed. results.md E5 says outright 'This rule was set after the album runs'. In album.tsv, r2-overture, r3-overture-a and r3-overture-b have copy_rel 0.31, 0.42 and 0.35, against the no-op level of about 0.19. They reach case (a) only through copy_fit (0.06 to 0.07) after a gain of 0.59 to 0.70 (about 3 to 4.6 dB quieter). The journal parks this as a level change. Under the E1/E3 copy_rel rule, these three placed, mapped edits would not count as 'about as close as change nothing'. They are 3 of roughly 25 mapped album edits and the headline does not depend on them, so this is a scoring and decision-rule fix with one repo sentence ('kept but level-shifted'), not a body change."
+  },
+  {
+   "kind": "scope",
+   "severity": "low",
+   "claim": "About 47 free early-access generations of side genres have no plan row and no Parked threads entry: the K-pop boy-group round b1-b11, the idol round k1-k11, and the s, c, m, o, y and p rounds. scripts/batch_idol.sh is still in the repo, and these takes are counted in E4's 89 early-access calls.",
+   "evidence": "takes/log.jsonl by name prefix: early-access b 11, k 11, s 10, c 4, m 4, o 3, y 3, p 1; scripts/batch_idol.sh header 'Boy-group style round (b1-b10 ...) and an idol-genre round (k1-k10)'; docs/notes.md Parked threads lists only multilingual, lyric writing and the overture level change",
+   "action": "Add one 'genre exploration on the free model' entry to docs/notes.md Parked threads (own post: no). Move scripts/batch_idol.sh to archive/ before the repo goes public. In the E4 note in docs/results.md, say that the early-access call count includes these exploration takes. The post loses nothing.",
+   "cost": "",
+   "where": "repo",
+   "lens": "scope",
+   "verified": true,
+   "verdict": "Confirmed. Counting early-access entries in takes/log.jsonl by name prefix gives b 11, k 11, s 10, c 4, m 4, o 3, y 3, p 1 (and u 3). scripts/batch_idol.sh is still in scripts/ and its header describes the boy-group and idol rounds. docs/notes.md Parked threads lists only multilingual versions and Korean lyric writing. The E4 row in docs/results.md counts 89 early-access calls with no note that these exploration takes are included. These were free calls and feed no post sentence, so the fix is repo bookkeeping: a parked entry, archiving the script and a note on the E4 count. Nothing in the post changes."
+  },
+  {
+   "kind": "code",
+   "severity": "low",
+   "claim": "H3's 'untouched' bound is taken from the no-op whole-song median (0.1973), but it is compared against first20_rel. The no-op takes' own 0 to 20 s medians are lower (0.1766, 0.1604). As a result x-e6-1 (first20 0.1971, no map) counts as untouched, the same audio state as case (a), and is still labelled (b) 'partial change', because case() never separates unmapped-and-untouched. No label flips today, but the rule in the brief (\"about 0.2\") and the code do not match.",
+   "evidence": "analysis/summary.py:51-65 (noop_level uses whole_rel; case() uses first20_rel); raw pair_E1-noop_r8__x-noop-1.json first20_rel 0.1766, x-noop-2 0.1604; results/cases.tsv x-e6-1 first20_rel 0.1971 case b",
+   "action": "Use the no-op first20_rel as the bound (or state in results.md E3 that the whole-song level is used on purpose), and label unmapped-and-untouched separately or note that (b) includes it.",
+   "cost": "",
+   "where": "repo",
+   "lens": "repro",
+   "verified": false
+  },
+  {
+   "kind": "text",
+   "severity": "low",
+   "claim": "The brief's probe numbers for calls are stale and disagree with E4. The brief says 65 calls, 61 ok, 2 resets, 2 recitation blocks and full songs 24 to 63 s. results/calls.tsv says the early-access model made 89 calls, 84 ok, with one more 'prohibited content' failure and 22.6 / 35.1 / 62.8 s. plan.md says 21 early-access calls 'in this run'. If the Limits paragraph quotes the brief, its numbers will not trace.",
+   "evidence": "docs/brief.md:31-32 (P1); results/calls.tsv; docs/plan.md:12",
+   "action": "Mark P1 in the brief as an earlier snapshot, and have the post's Limits sentence quote only results.md E4 (lyria-4 46/46 ok, about 34 s median; the early-access model 84 of 89).",
+   "cost": "",
+   "where": "repo",
+   "lens": "repro",
+   "verified": false
+  },
+  {
+   "kind": "scope",
+   "severity": "low",
+   "claim": "Several Gemini-as-judge scripts made for the album have no serves entry: Christmas-feel ratings (xmas_feel.py), 'which instruments did B add' (ab_xmas.py), producer reviews (review_track.py, bench/review_album.sh) and lyric-timing spot checks (spotcheck_lyrics.py). Together with the USD 12 of art and video budget, they serve the album page, not the post. If the draft quotes them, it adds the music-quality scores the brief lists as out of scope.",
+   "evidence": "scripts/xmas_feel.py ('Rate how Christmassy a take sounds ... 1-10'), scripts/ab_xmas.py, bench/review_album.sh; docs/brief.md Out of scope: 'music quality scores'; docs/brief.md Compute cap: art USD 2.00, video USD 10.00",
+   "action": "Label these as demo tooling: list them under docs/demo/ (or a 'demo' section of the README), keep them out of docs/results.md, and have the draft quote none of their scores. At most one sentence in the post may say that Gemini listening reviews guided the fix round. The post loses nothing.",
+   "cost": "",
+   "where": "repo",
+   "lens": "scope",
+   "verified": false
+  }
+ ],
+ "dropped": 0,
+ "unverified": 0
+}

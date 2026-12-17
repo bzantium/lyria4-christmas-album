@@ -1,0 +1,60 @@
+{
+ "overall": 6,
+ "strengths": [
+  "Catchy funk pop groove with a great pocket",
+  "Strong, energetic vocal performance that fits the style perfectly",
+  "Bright and punchy brass arrangement"
+ ],
+ "issues": [
+  {
+   "time": "0:24",
+   "kind": "diction",
+   "severity": "medium",
+   "what": "The word 'here' is missing from the sung line 'Cause the holiday is finally here for me'.",
+   "fix": "Punch in the missing word or update the lyric sheet to match the audio."
+  },
+  {
+   "time": "0:43",
+   "kind": "seam",
+   "severity": "high",
+   "what": "The pre-chorus ends with 'until we say' and the edited chorus starts with 'Yeah we say', creating an awkward lyrical repetition and a noticeable seam.",
+   "fix": "Mute or remove 'Yeah we say' from the start of the chorus edit so it flows naturally from the pre-chorus."
+  },
+  {
+   "time": "0:47",
+   "kind": "lyric",
+   "severity": "medium",
+   "what": "Using 'door' and 'doors' in consecutive lines ('out the door / Close the doors') is repetitive and weak songwriting.",
+   "fix": "Rewrite the second line to avoid repeating 'door', e.g., 'Pack it up, leave work at four'."
+  },
+  {
+   "time": "0:59",
+   "kind": "lyric",
+   "severity": "high",
+   "what": "The line 'So go to bed before the food' makes no sense in the context of leaving work to go celebrate Christmas Eve with family.",
+   "fix": "Rewrite the line to fit the story, e.g., 'Gonna get home to the food'."
+  },
+  {
+   "time": "1:36",
+   "kind": "seam",
+   "severity": "high",
+   "what": "Same awkward repetition of 'say' at the seam as at 0:43 ('until we say' into 'Yeah we say').",
+   "fix": "Mute or remove 'Yeah we say' from the start of the chorus edit."
+  },
+  {
+   "time": "1:51",
+   "kind": "lyric",
+   "severity": "high",
+   "what": "Same nonsensical lyric 'So go to bed before the food' repeats here.",
+   "fix": "Replace with a rewritten line."
+  },
+  {
+   "time": "2:26",
+   "kind": "lyric",
+   "severity": "high",
+   "what": "Same nonsensical lyric 'So go to bed before the food' repeats here.",
+   "fix": "Replace with a rewritten line."
+  }
+ ],
+ "verdict": "fix then release"
+}

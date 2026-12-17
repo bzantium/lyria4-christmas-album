@@ -1,0 +1,142 @@
+{
+ "gaps": [
+  {
+   "kind": "bug",
+   "severity": "high",
+   "lens": "function",
+   "claim": "S3 (the highlighted lyric matches the sung line within about 0.5 s) fails for track 6 and was never checked for the others. The line times are raw Gemini transcript timestamps and nothing aligns them to the audio. The journal records no S3 run, and no S5 (gapless 1 to 2, 1.5 s gaps) run either.",
+   "evidence": "In demo/tracks.json, track 6 'Falling Snow' (sec 178.3, ffprobe duration 178.3) has its last line at 211.6 s, so that line can never light. It comes from takes/r2-snow.lines.json, whose instrumental_spans include [248.91, 259.71] on a 178.3 s file, so Gemini's timeline drifted. Its lines also jump from 53.6 to 112.8. The prompt in scripts/transcribe.py only asks for times 'accurate to about 0.5 s'. docs/journal.md contains only the Phase 0-1 entry.",
+   "action": "Re-time track 6 against the final audio (by ear, or with a local forced-alignment or onset pass) and clamp every line to the track's duration. Spot-check 2 or 3 lines per track at 0.5 s tolerance and log the S3 and S5 results in the journal.",
+   "verified": true,
+   "verdict": "Confirmed. In tracks.json, track 6 is 178.3 s long (ffprobe on audio/06-falling-snow.mp3 gives 178.32 s), but its last line sits at 211.6 s, so that line can never light. The source file takes/r2-snow.lines.json lists an instrumental span of [248.91, 259.71], which is past the end of the audio, so Gemini's timestamps drifted. The lines also jump from 53.6 to 112.8 s. The journal holds only the Phase 0-1 entry, with no S3 or S5 check recorded. S3 therefore fails for track 6 and has not been checked for the other tracks."
+  },
+  {
+   "kind": "docs",
+   "severity": "high",
+   "lens": "function, blockers",
+   "claim": "The documented S4 safe check does not run as written. With system python3 it crashes on 'No module named numpy'. The path also mixes two working directories ('../scripts' assumes demo/, 'demo/video' assumes the repo root). The script does not report the metric S4 names: it searches for the best internal loop and prints score Infinity on clips under 4 s, so S4 can only be checked through the naive_end_to_start field, which the docs never mention. Checked that way, all 12 seams pass (0.84 to 1.31).",
+   "evidence": "docs/design.md Safe checks: 'python3 ../scripts/loop_point.py demo/video/NN.mp4'. Running it gives ModuleNotFoundError: numpy (system python3 is miniconda). With .venv/bin/python: 03, 05, 09 and 10 give 'score': Infinity, 'len': 0.0 (they are 3.6-4.0 s and min_len=4.0 in scripts/loop_point.py). naive_end_to_start is 0.84 (09) to 1.31 (01) across all 12.",
+   "action": "Change the command to 'cd .. && uv run python scripts/loop_point.py demo/video/NN.mp4' (or the .venv path). Define S4 as naive_end_to_start, or add a --seam mode that prints only the end-to-start score. Record the 12 seam scores in the journal.",
+   "verified": true,
+   "verdict": "Confirmed. System python3 is miniconda and has no numpy, so the documented command fails with ModuleNotFoundError. The command also mixes two working directories: '../scripts' assumes demo/ and 'demo/video' assumes the repo root. With .venv/bin/python, 03.mp4 returns score Infinity and len 0.0 because the clip is shorter than min_len=4.0. Only naive_end_to_start gives the seam metric (1.14 for 03, 1.31 for 01), and the docs never name that field. The seams do pass, but S4 can't be checked by following the documented safe check, which the rubric rates high (a documented command that doesn't run)."
+  },
+  {
+   "kind": "bug",
+   "severity": "medium",
+   "lens": "function",
+   "claim": "On desktop, lyric lines use white-space:nowrap with an ellipsis, so long sung lines are cut off mid-sentence. S2 asks that the lyrics show, and track 6 shows almost none of its lines in full.",
+   "evidence": "index.html line 65: `.lyr p{...white-space:nowrap;overflow:hidden;text-overflow:ellipsis}`. Only the phone layout wraps lines (line 98). I measured in headless Chrome at 1440x900 with body.playing set, calling fillNow per track. Lines cut: track 2 3/52, 3 1/34, 4 2/34, 6 8/10, 7 2/34, 10 3/39, 11 7/47. Example: 'Nobody knows what to do, so everything s...'.",
+   "action": "Let lines wrap on desktop too, and size the rail and the translateY step by the real line offsets (offsetTop of the current p) instead of a fixed 1.5em. Or split the long transcript lines in tracks.json into sung phrases.",
+   "verified": true,
+   "verdict": "Confirmed. index.html line 65 sets the desktop lyric lines to white-space:nowrap with an ellipsis, and only the phone layout (line 98) lets them wrap. Track 6's lines run 43 to 190 characters, so most of them get cut off in the desktop panel. The rail also moves by a fixed 1.5em per line (line 194), so making lines wrap would need that step changed too. This weakens S2's lyrics and the pitch, but the main audience is on phones, where lines already wrap. So it is medium, not high."
+  },
+  {
+   "kind": "reliability",
+   "severity": "medium",
+   "lens": "function",
+   "claim": "design.md says that if localStorage is unavailable the count resets and the page still works, but no localStorage access is guarded. When storage is blocked (cookies off, some in-app or private browsers), the first line of the script throws and the page never builds its windows or track list. A related issue: the #test hash writes real lit state, so the next normal run of the same browser starts with 8 windows lit.",
+   "evidence": "index.html line 145: `const lit=new Set(JSON.parse(localStorage.getItem(\"t12-lit\")||\"[]\"))` runs at top level with no try/catch. Line 163 calls `localStorage.setItem` with no try/catch. Line 222: #test calls light(), which persists. Checked: after loading #test5 in a fresh Chrome profile, a plain load of the same profile returned localStorage t12-lit = [1,2,4,5,7,8,10,11].",
+   "action": "Wrap both reads and writes in try/catch and fall back to an in-memory Set. Make #test skip persistence, or clear t12-lit when the hash is absent and a ?reset flag is present.",
+   "verified": true,
+   "verdict": "Confirmed in index.html. Line 145 reads localStorage at top level with no try/catch, and light() (line 163) writes with no guard. Where storage access throws a SecurityError (cookies or site data blocked), the script stops before the fetch builds the windows or list. That breaks beats 1-2 and contradicts the design.md failure mode 'localStorage unavailable (count resets, page still works)'. The #test hash calls light(), which persists 8 lit windows, so a tester's next normal visit starts with lit windows. That only affects the checker, not readers. Medium fits: it is an unhandled failure mode in a minority of browsers (most mobile and LinkedIn in-app browsers allow localStorage), and S2's reload persistence still works in normal browsers."
+  },
+  {
+   "kind": "reliability",
+   "severity": "medium",
+   "lens": "blockers",
+   "claim": "The gapless 1-to-2 handoff (S5) works around an HTML media limitation, and that is not logged. Two audio elements are swapped from a timeupdate check 0.25 s before the end. timeupdate fires only every 15-250 ms depending on the browser, and MP3 adds encoder padding, so the intro can get cut short or leave a small gap. Mobile Safari, the main audience, is the worst case. The same goes for routing both elements through createMediaElementSource: on iOS, play-all can stall when the screen locks. Nothing checks S5.",
+   "evidence": "demo/index.html line 195: 'if(gapAfter(cur)===0&&d&&d-A.currentTime<0.25&&...){A.dataset.handed=1;play(cur+1,...)}'. Line 210: '[A,B].forEach(el=>ctx.createMediaElementSource(el).connect(an))'. The audio is MP3 (demo/audio/*.mp3). docs/blockers.md has no entry, and the design.md failure modes cover only autoplay, slow video and localStorage.",
+   "action": "Log it as a platform (browser) blocker with a repro: record the 1-to-2 transition in Chrome and iOS Safari and measure the gap or overlap. Either join tracks 1 and 2 into one file, or schedule track 2 with Web Audio at an exact time. Note what happens when the screen locks.",
+   "verified": true,
+   "verdict": "Confirmed. The 1-to-2 handoff (line 195) pauses A and starts B from a timeupdate check under 0.25 s before the end. With timeupdate firing about every 250 ms, the check can cut up to about 0.25 s off the intro, or miss the window entirely and fall through to 'ended' plus setTimeout(0), which leaves a small gap. B.play() also has start latency. The audio is MP3 (encoder padding), blockers.md has no entry, and the journal records no S5 measurement, so S5's 'no gap' is a claim the files do not back. The iOS screen-lock stall from createMediaElementSource is speculative and unconfirmed. Medium: beat 3 works, but whether it is truly gapless is unverified and may vary by browser."
+  },
+  {
+   "kind": "reliability",
+   "severity": "medium",
+   "lens": "blockers",
+   "claim": "Lyric sync (S3) depends on an undocumented -0.15 s fudge on transcript timestamps from Gemini, and timeupdate fires coarsely (about every 250 ms in some browsers). The highlighted line can therefore drift past the 0.5 s target. There is no check, and nothing is logged about how accurate the transcripts are.",
+   "evidence": "demo/index.html line 193: 'if(A.currentTime>=+p.dataset.s-0.15)k=j' inside timeupdate. The lines come from tracks.json (from Gemini transcripts, per docs/design.md). docs/blockers.md and docs/journal.md say nothing about lyric timing.",
+   "action": "Log the offset and why it is there. Check S3 by spot-listening a few lines per track against the tracks.json times, and record the error. Drive the highlight from requestAnimationFrame (the snow loop already runs) instead of timeupdate.",
+   "verified": true,
+   "verdict": "Partly confirmed. The -0.15 s offset on line 193 is undocumented, and neither blockers.md nor journal.md records any S3 check or note on how accurate the Gemini transcript timestamps are. The drift claim, though, does not follow from the code alone: -0.15 s early plus at most about 0.25 s of timeupdate lag keeps the error inside roughly -0.15 to +0.10 s, well within the 0.5 s target, provided the timestamps are right. The real gap is that the transcript timing behind S3 was never spot-checked, so S3 is an unbacked claim (in medium's sense) rather than a demonstrated failure. Medium, mainly for adding a recorded spot-listen check. Moving the highlight to the rAF loop is optional."
+  },
+  {
+   "kind": "story",
+   "severity": "medium",
+   "lens": "function",
+   "claim": "The pitch is 'made and finished with Lyria 4 edits', but the page shows no edit at all. The edit claim is a single sentence in the lede, which is hidden as soon as playback starts. The per-track 'about' text describes only the song's story, and it is hidden on phones, where most of the audience is. Beat 4's credits do not mention edits. A visitor hears 12 songs with no sign of what edits did.",
+   "evidence": "index.html line 46 hides .lede once playing (`body.playing .lede,body.playing .cta{display:none}`). Line 96 hides .about on phones. The line 130 credits list models only. tracks.json 'about' fields hold story text only. The edit data exists per take, for example takes/r3-clock.md 'From [0:22-0:27], update the lyrics...' and takes/r5-pizza.md 'key-shifted final chorus'.",
+   "action": "Add one short 'edited:' line per track to tracks.json, taken from the takes/*.md edit prompts (for example 'added sleigh bells; rewrote verse 1 at 0:22'), shown under the title on every layout. Optionally mark the edited time range on the seek bar. Put a sentence on edits in the payoff credits.",
+   "verified": true,
+   "verdict": "Confirmed in demo/index.html. The only mention of edits is the lede at line 117, and line 46 hides it once playback starts (body.playing .lede{display:none}). The credits at line 130 list only the models and say nothing about edits, so beat 4 ('credits say how it was made') leaves out the 'finished with edits' half of the pitch. The tracks.json 'about' fields hold story text only, and line 96 hides .about on phones. The edit prompts that could fill this exist in ../takes/*.md (for example, r5-pizza adds sleigh bells, rewrites [1:16-1:23] and adds a key-shifted final chorus). The companion blog post can explain the edits, so this is medium, not high."
+  },
+  {
+   "kind": "security",
+   "severity": "medium",
+   "lens": "security",
+   "claim": "The deliverable is to copy demo/ into the public blog at demos/lyria4-christmas-album/, but nothing says what gets copied, and demo/docs/ now sits inside demo/ (untracked). A plain copy of the folder would publish the owner's tailnet hostname and port, the internal budget and spend figures, blocker notes and the review files on 12/23, when the repo itself is meant to stay private.",
+   "evidence": "git status shows `?? demo/docs/`. Lines that would be copied: demo/docs/design.md:26 (<host> tailnet URL with port 8797), demo/docs/blockers.md:7 (K3 tailnet workaround), demo/docs/brief.md:26 (budget spent) and :29 (repo stays private). brief.md 'Deliverables' says 'the page (demo/), copied to blog', with no exclude list. No other secrets were found: git grep and `git log -p --all` show no key patterns, and the media tags hold only encoder=Lavf.",
+   "action": "Move the run docs out of demo/ (for example to ../docs/demo/), or write down the exact files to copy (index.html, tracks.json, audio/, video/, img/, fonts/) and add that copy command to design.md. Then grep the copied blog folder for '<tailnet>', '/home/' and 'docs/' before the blog PR.",
+   "verified": true,
+   "verdict": "Checked and confirmed. git status shows `?? demo/docs/`, so the run docs now sit inside demo/ (brief, design, blockers, journal, ledger, notes, phase and reviews/). brief.md:23 lists the deliverable as \"the page (demo/), copied to blog demos/lyria4-christmas-album/\", and no file in demo/docs, README or scripts names which files to copy or what to leave out. A plain copy of the folder would publish the tailnet hostname and port (design.md:26), the spend figures and internal notes, while brief.md:29 says the repo stays private. No API key or other secret is involved, and the confidentiality terms are \"none now\", so this is not a high. It is still an unhandled failure mode for the one deliverable and is easy to fix: move docs out of demo/ or write down an explicit copy list. Keep it at medium."
+  },
+  {
+   "kind": "scope",
+   "severity": "medium",
+   "lens": "scope",
+   "claim": "No beat or criterion asks for the audio-reactive layer: the Web Audio analyser that makes the playing window glow with the music and thickens the snow. Readers will barely notice it, and it routes both audio elements through an AudioContext. On iOS Safari (phones from LinkedIn are the main audience), audio routed through createMediaElementSource is usually silenced when the page goes to the background or the screen locks. That would undo the mediaSession lock-screen controls the page also sets up. I have not tested this on a device, so treat the iOS behaviour as likely, not confirmed. The snow rAF loop also redraws 70 or more particles every frame, even before anything plays.",
+   "evidence": "demo/index.html: function audio() (ctx.createMediaElementSource(el).connect(an) for both A and B), the rAF loop f() that sets --lv and n=70+level*90, and the CSS rules .win.on{box-shadow:...var(--lv)...}. design.md Components lists 'snow' under beats 1-4 but maps no criterion to the reactivity. S1-S7 do not mention it.",
+   "action": "Park the reactivity: drop audio() and the analyser, keep a fixed glow on .win.on, and keep the snow at a constant density or stop the loop while paused. Loss: the window no longer pulses with the beat, a detail most readers would not notice.",
+   "verified": true,
+   "verdict": "Confirmed in demo/index.html. play() calls audio() on every play (line 181). audio() (lines 209-210) routes both A and B through ctx.createMediaElementSource into an analyser, and that analyser only drives --lv glow (lines 35-36, 217) and snow density (n=70+level*90). No beat or criterion in brief.md asks for reactivity, and design.md maps none to it. The real cost: once media goes through an AudioContext, WebKit on iOS tends to suspend output when the page is backgrounded or the screen locks. That works against beat 3 (keep listening) for the main audience, phone readers coming from LinkedIn, and against the mediaSession controls at lines 187-188. This is not confirmed on a device, so it stays medium, not high. The always-on rAF redraw is a minor battery cost. Dropping the analyser and keeping a fixed glow loses almost nothing from the pitch."
+  },
+  {
+   "kind": "docs",
+   "severity": "low",
+   "lens": "blockers",
+   "claim": "The blocker log has no versions column, uses 'workaround' as a class, and gives no runnable repros. K1, the Omni Flash 404 on the default API version with docs that never mention v1beta, is a platform documentation bug filed as 'workaround'. K2 points only at an output clip, without the prompt, interaction id or SDK version. K3 has no repro at all.",
+   "evidence": "docs/blockers.md: K1 class 'workaround' with notes 'docs did not say v1beta'. K2 repro is 'video/loop2-03.mp4', which is in ../video, not demo/, and has no prompt. The prompt and interaction ids are in ../video/log.jsonl, and the seam scores (loop2-03 still 33.18) are in ../video/loop_points2.txt. K3 class 'workaround', repro '-'. There are no google-genai, Chrome or model version fields.",
+   "action": "Add a versions column (google-genai SDK, model id, Chrome) and use a real class (platform, environment, concept). Reclass K1 as platform, with the error body and the one-line call that reproduces it. For K2, cite the log.jsonl record (prompt, id) and the loop_points2 scores before and after unzoom2.py. For K3, give the failing headless command and its error.",
+   "verified": true,
+   "verdict": "Confirmed in docs/blockers.md. K1 and K3 are classed 'workaround', there is no versions column, and K3's repro is '-'. K2's repro points to video/loop2-03.mp4, which exists only in ../video (it is not in demo/), and demo/repros does not exist. The prompt and seam scores are in ../video/log.jsonl and loop_points2.txt. None of this touches the pitch or S1 to S7, and the only agreed deliverable is the page (no platform feedback), so it is a documentation tidy-up and does not reach medium."
+  },
+  {
+   "kind": "security",
+   "severity": "low",
+   "lens": "security",
+   "claim": "The '#test' hash hook is still in the public page. Any link ending in #test (for example #test5) makes a visitor's browser save 8 windows as lit in localStorage key t12-lit and start a track. A shared link can fake album progress and spoil the 'all twelve lit' payoff (beat 4, S2 'stays lit after reload').",
+   "evidence": "demo/index.html:222 `if(location.hash.startsWith(\"#test\")){... T.forEach((t,i)=>{if(i%3!==2)light(i)}) ...}`. light() at :163 writes the lit set to localStorage.setItem(\"t12-lit\", ...). play() at :181 rejects a bad index, so nothing crashes.",
+   "action": "Take the hook out of the copy that goes to the blog, or gate it behind a query flag that never saves to localStorage (for example, skip light() persistence when in test mode).",
+   "verified": false
+  },
+  {
+   "kind": "security",
+   "severity": "low",
+   "lens": "security",
+   "claim": "The preview server serves the whole repo root, not just demo/. Every tailnet device can read .git, .venv, .cache-http.log and the takes and art files. It is bound to the tailnet IP only and no keys were found in those files, so this is just wider exposure than the demo needs.",
+   "evidence": "scripts/serve.py binds SimpleHTTPRequestHandler to <tailnet-ip>:8797 using the current directory (design.md runs it from the repo root, and the URL path is /demo/). ss shows it listening on <tailnet-ip>:8797. grep for key patterns in .cache-http.log returned 0 matches.",
+   "action": "Optional: pass directory=demo (functools.partial(H, directory=...)) or run it from demo/ so only the page's files are served.",
+   "verified": false
+  },
+  {
+   "kind": "scope",
+   "severity": "low",
+   "lens": "scope",
+   "claim": "There are three or four sets of previous and next controls for the same action. The scene card has its own buttons (labelled 'window'), the bottom bar has prev, play and next, the keys n and p repeat them, and mediaSession adds lock-screen controls. On phones the scene card is sticky and space is tight, so the extra pair crowds the title for no new function.",
+   "evidence": "demo/index.html: #sPrev/#sNext in .meta .steps call play(cur-1/cur+1), which is the same as #prev/#next in .bar (only #prev also restarts the track after 3 s). The keydown handler covers n and p.",
+   "action": "Cut the .steps buttons from the scene card and keep the bar, the keys and mediaSession. Loss: none functional. The title gets the full width of the card on phones.",
+   "verified": false
+  },
+  {
+   "kind": "scope",
+   "severity": "low",
+   "lens": "scope",
+   "claim": "The fullscreen button and its f shortcut are left over from the v3 full-screen view. The owner asked for a better-than-full-screen video view and got the scene card. On iPhone the button falls back to webkitEnterFullscreen, which opens a muted looping clip in the native player, apart from the lyrics. That is the view the owner moved away from.",
+   "evidence": "demo/index.html: #full button in .screen, $(\"full\").onclick with the webkitEnterFullscreen fallback, keydown 'f'. brief.md Gate A: 'Owner then asked (12/16) for no Claude look and a better-than-full-screen video view'. design.md Milestones: v3 full-screen scenes -> v4 scene card.",
+   "action": "Remove #full and the f key, or park them in notes.md. Loss: desktop readers cannot blow up a 3.6 to 7.5 s muted loop, which matters little next to the scene card.",
+   "verified": false
+  }
+ ],
+ "dropped": 2,
+ "unverified": 0
+}

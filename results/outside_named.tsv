@@ -1,0 +1,4 @@
+child	parent	keep	keep_windows	keep_rel	asked_rel	whole_rel	source
+r3-clock	r2-clock	0-192 s	354	0.3342		0.3342	wsl-2026-12-16/pair_E5-album_r2-clock__r3-clock.json
+r4-pizza	r3-pizza	134-end s	91	1.5758	0.4987	0.5839	wsl-2026-12-16/pair_E5-album_r3-pizza__r4-pizza.json
+r5-pizza	r3-pizza	67-end s	302	0.4668	0.2401	0.3293	wsl-2026-12-16/pair_E5-album_r3-pizza__r5-pizza.json
